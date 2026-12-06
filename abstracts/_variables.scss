@@ -21,8 +21,8 @@ $grid-base: 8px !default;
 }
 
 // ---- Typography --------------------------------------------------------------
-$font-family-sans:   omnes-pro, sans-serif;
-$font-family-serif:  gelica, sans-serif;
+$font-family-sans:   omnes-pro, sans-serif !default;
+$font-family-serif:  gelica, sans-serif !default;
 
 // ---- rem (the one px exception) ---------------------------------------------
 //  The framework authors in px everywhere — except body text. Reading copy
