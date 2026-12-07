@@ -186,6 +186,7 @@ Step-by-step recipes live in [`docs/recipes/`](docs/recipes/):
 
 - [Radix Primitives](docs/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
 - [Tailwind v4](docs/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
+- [Web fonts without the jump](docs/recipes/web-fonts.md): load the font CSS early and give the stacks a local fallback sized to match, so text doesn't move when the web font arrives.
 
 ## Token & mixin reference
 
