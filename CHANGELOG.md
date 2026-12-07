@@ -6,6 +6,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## 0.5.1 — 2026-12-07
+
+### Fixed
+
+- `$font-family-sans` and `$font-family-serif` couldn't be configured. They're
+  now `!default`, so a project can set its own stacks with
+  `@use "octet-scss/abstracts" with ($font-family-sans: …, $font-family-serif: …)`,
+  like `$grid-base`, `$rem-base`, `$breakpoints` and `$layout-max-width`.
+  Without that, Sass rejected the configuration, and a project had to hide
+  the variables and define its own. No change to emitted CSS at the default
+  stacks.
+
+### Docs
+
+- The README's variable table described `$font-family-sans` and
+  `$font-family-serif` as system stacks. They're the author's web fonts
+  (`omnes-pro, sans-serif` and `gelica, sans-serif`), now `!default`, so the
+  table says that and to set your own at import. No change to emitted CSS.
+
 ## 0.5.0 — 2026-11-18
 
 ### Added

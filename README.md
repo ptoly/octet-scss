@@ -195,7 +195,7 @@ Step-by-step recipes live in [`docs/recipes/`](docs/recipes/):
 | ------------------------------------------ | ------------------------------------------------------------ |
 | `$grid-base`                               | `8px !default` — the rhythm unit; `gridx($n)` returns `$n × 8px` |
 | `$rem-base`                                | `16px !default` — the document root font-size `rem()` divides by (leave at the browser default unless you set `html { font-size }`) |
-| `$font-family-sans` / `$font-family-serif` | system stacks (override to taste)                            |
+| `$font-family-sans` / `$font-family-serif` | `omnes-pro, sans-serif` / `gelica, sans-serif` `!default` — the author's web fonts, not system stacks; set your own at import |
 | `$radius-sm` / `-md` / `-lg` / `-xl`       | `2` / `4` / `8` / `16px`                                     |
 | `$breakpoints`                             | `360 540 720 900 1280 1366 1441px` — see note below          |
 | `$layout-readable-width`                   | `720px` (max-readability measure)                            |
