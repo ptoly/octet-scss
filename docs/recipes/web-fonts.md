@@ -1,6 +1,6 @@
-# Recipe: web fonts without the flicker
+# Recipe: web font flicker (FOUT) without the layout shift
 
-A web font arrives after the page's first paint. Until then the browser shows the native font in the stack, and when the web font lands, every line changes width and height and the fonts flicker. This recipe stops the jump in two moves: load the font CSS as early as possible, and give the browser a local fallback sized to match the web font, so the swap barely moves anything.
+A web font arrives after the page's first paint. Until then the browser shows the native font in the stack. When the web font lands, it swaps in. That's the flicker, or FOUT (flash of unstyled text). The swap itself is quick. The real damage is that every line changes width and height, and the page jumps. This recipe stops the jump in two moves: load the font CSS as early as possible, and give the browser a local fallback sized to match the web font, so the swap barely moves anything.
 
 Octet's part is small. Since 0.5.1, `$font-family-sans` and `$font-family-serif` can be set at import, so the fallback goes into the same stacks every Octet module reads.
 
@@ -17,6 +17,7 @@ This recipe comes from the author's portfolio (Gatsby 5, Adobe Fonts, Octet 0.5.
 - **Measuring takes a few minutes per font.** The numbers belong to one web font paired with one local font. A new font, a new weight for body text, or a changed font kit means measuring again.
 - **The font CSS blocks rendering.** Loading it in the `<head>` as a normal stylesheet is what makes it early. It's one small file, but the page waits for it.
 - **The fallback is only as good as its local font.** Arial and Georgia are on Macs and Windows PCs, not on most Android phones or Linux. List a second local font for those, or accept a small jump there.
+- **Safari only goes halfway.** Safari, on Mac and iPhone, applies `size-adjust` but not the three overrides. Lines keep their width there, but their height can still change, so the page may jump up or down a little. See Gotchas.
 
 ## Rules
 
@@ -29,7 +30,7 @@ This recipe comes from the author's portfolio (Gatsby 5, Adobe Fonts, Octet 0.5.
 
 ## What you end up with
 
-- **Text that stays put.** The first paint uses the local font at the web font's size and line height, so when the web font arrives, lines keep their breaks and the page doesn't jump.
+- **Text that stays put.** The first paint uses the local font at the web font's size and line height, so when the web font arrives, lines keep their breaks and the page doesn't jump. In Safari, widths match but line heights may not.
 - **Fonts that arrive sooner.** The browser finds the font CSS in the first HTML response, instead of after the JavaScript has run.
 - **One place to change.** The stacks live in your Octet import; the fallback faces live in your typography partial.
 
@@ -165,7 +166,7 @@ Use the family names from the web font's CSS and from your `@font-face` rules.
 
 ### Step 5. Check it
 
-Open the page with the network throttled (DevTools, "Slow 4G") and a cold cache, and watch a paragraph as the web font arrives. Lines should keep their breaks. If they move, see Troubleshooting.
+Open the page with the network throttled (DevTools, "Slow 4G") and a cold cache, and watch a paragraph as the web font arrives. Lines should keep their breaks. Check in Chrome or Firefox first: Safari applies only `size-adjust`, so a small vertical jump there is expected. If lines move anywhere else, see Troubleshooting.
 
 ## Worked example
 
@@ -188,7 +189,9 @@ Change the web font, the body weight, or the local font, and the numbers are wro
 
 ### Not every browser applies the overrides
 
-`size-adjust` and the override descriptors are newer CSS. Check support in the browsers you target. Where one isn't applied, the fallback still renders; the page just shifts a little when the web font arrives.
+`size-adjust` and the override descriptors are newer CSS. Chrome, Edge and Firefox apply all four. Safari, on Mac and iPhone, applies `size-adjust` but not `ascent-override`, `descent-override` or `line-gap-override` (as of Safari 27, December 2026). Nearly every iPhone browser runs on Safari's engine, so this covers most of iOS.
+
+In Safari, lines keep their width and their breaks, but each line can change height when the web font arrives, so the page may still jump vertically. It's a smaller jump than with no fallback at all. Where a descriptor isn't applied, the fallback still renders. Check current support on caniuse.com before you promise anyone zero movement.
 
 ### The local font may not be there
 
@@ -198,10 +201,10 @@ A `local()` font the device doesn't have is skipped, and the browser moves on to
 
 **Text still jumps.** Check that the fallback family sits between the web font and the generic in the stack, and that its name matches the `@font-face` rule exactly. Then check the font CSS loads from the `<head>` and not from JavaScript.
 
-**Lines keep their width but the page jumps vertically.** The overrides are off, or the browser ignores them. Measure the web font's file, not the local font's, for the ascent and descent.
+**Lines keep their width but the page jumps vertically.** The overrides are off, or the browser ignores them (Safari does; see Gotchas). Measure the web font's file, not the local font's, for the ascent and descent.
 
 **The script fails on a `.woff2` file.** Install brotli in the same environment as fontTools.
 
 ## Status
 
-Used in the author's portfolio (Gatsby 5, Adobe Fonts, Octet 0.5.1). The measuring script was checked against macOS system fonts: Arial measured against itself gives a 100% `size-adjust` and Arial's own vertical metrics. Google Fonts and self-hosted fonts follow the same steps but haven't been tried with this recipe.
+Used in the author's portfolio (Gatsby 5, Adobe Fonts, Octet 0.5.1). There, a hard reload in Chrome with the cache cleared shows virtually no flicker or jump. The measuring script was checked against macOS system fonts: Arial measured against itself gives a 100% `size-adjust` and Arial's own vertical metrics. Google Fonts and self-hosted fonts follow the same steps but haven't been tried with this recipe.
