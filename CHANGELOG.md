@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## Unreleased
+
+### Docs
+
+- New recipe, `docs/recipes/web-fonts.md`: web font flicker (FOUT) without
+  the layout shift. Load the font CSS from the HTML head, measure a local
+  fallback with a small fontTools script, and put it in the stacks at import
+  (possible since 0.5.1). Says where Safari only goes halfway. From the
+  author's portfolio. No change to emitted CSS.
+
 ## 0.5.1 — 2026-12-07
 
 ### Fixed
@@ -24,10 +34,6 @@ exact version if that matters to you.
   `$font-family-serif` as system stacks. They're the author's web fonts
   (`omnes-pro, sans-serif` and `gelica, sans-serif`), now `!default`, so the
   table says that and to set your own at import. No change to emitted CSS.
-- New recipe, `docs/recipes/web-fonts.md`: web fonts without the jump. Load
-  the font CSS from the HTML head, measure a local fallback with a small
-  fontTools script, and put it in the stacks at import (now possible). From
-  the author's portfolio. No change to emitted CSS.
 
 ## 0.5.0 — 2026-11-18
 
