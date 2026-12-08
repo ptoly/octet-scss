@@ -184,6 +184,7 @@ Follow node_modules/octet-scss/CONVENTIONS.md for all styles.
 
 Step-by-step recipes live in [`docs/recipes/`](docs/recipes/):
 
+- [Keeping borders on the grid](docs/recipes/grid-borders.md): `grid-border` takes a border's width back out of the padding, an inset outline does the same for boxes that can't take focus, and `baseline-overlay` shows the grid so you can check.
 - [Radix Primitives](docs/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
 - [Storybook](docs/recipes/storybook.md): the preview loads your app's stylesheet, so stories render on Octet's reset, tokens and type, with Storybook's grid overlay set to the 8px baseline.
 - [Tailwind v4](docs/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
@@ -227,6 +228,8 @@ The values are Sass maps in abstracts (`$primary`, `$secondary`, `$tertiary`, `$
 | `hover-only` / `touch-only`                                  | `(hover: hover) and (pointer: fine)` / `(hover: none)`       |
 | `display-grid`                                               | `display: grid` + a scaled gap                               |
 | `max-width`                                                  | Centered container capped at `$layout-max-width`             |
+| `grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null)` | Border on `top` / `bottom` / `block` / `left` / `right` / `inline` / `all`, with `$width` taken back out of the same sides' padding so the box stays on the grid. Pass the box's unbordered padding as `$padding` (shorthand); a side with none warns at compile time. See [Keeping borders on the grid](docs/recipes/grid-borders.md) |
+| `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")` | Development aid: a line every `$step` over the page while `<html>` has `.show-grid`. Include once, in a dev stylesheet |
 | `elevation($elevation)`                                      | Layered box-shadow, nine graduated levels                    |
 | `transition($properties: all, $duration: $duration-base, $easing: $ease-standard)` | Token-based transition (turned off under reduced-motion by the reset in `base`)|
 | `focus-visible($color: var(--focus-ring), $width: 2px, $offset: 2px)` | Custom focus ring                                            |

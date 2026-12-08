@@ -8,6 +8,24 @@ exact version if that matters to you.
 
 ## Unreleased
 
+### Added
+
+- `grid-border($sides, $width, $style, $color, $padding)`: a border that keeps
+  the box on the grid. A 1px border makes a box 1px taller per side, and every
+  block after it lands off the baseline. The mixin sets the border on `top`,
+  `bottom`, `block`, `left`, `right`, `inline` or `all`, and takes `$width`
+  back out of the same sides' padding. Sass can't read padding set elsewhere,
+  so you pass the unbordered padding as `$padding`. A side with no padding to
+  give warns at compile time instead of going negative.
+- `baseline-overlay($step, $color, $offset, $class)`: a development aid that
+  draws a line every `$grid-base` (or any `$step`) over the page while
+  `<html>` has `.show-grid`. It lives in `abstracts`, so it emits nothing
+  until you include it, and never ships by accident. A one-line script in
+  the recipe turns it on with `?grid` in the URL.
+
+Both are new mixins in `abstracts/layout/_baseline.scss`. No change to emitted
+CSS.
+
 ### Docs
 
 - New recipe, `docs/recipes/web-fonts.md`: web font flicker (FOUT) without
@@ -22,6 +40,13 @@ exact version if that matters to you.
   directly silently gets the defaults), the grid overlay set to 8px, and why
   the viewport tool doesn't exercise `touch-only`. Tested with Storybook 11
   and Vite 8. Listed in the README's recipes. No change to emitted CSS.
+- New recipe, `docs/recipes/grid-borders.md`: keeping borders on the grid.
+  Measures the drift a plain border causes, then gives two fixes:
+  `grid-border` for any box, and `outline` with `outline-offset: -1px` for
+  full borders on boxes that can't take focus. The outline fix stays off
+  focusable elements because Octet's focus ring is an outline too: one wins
+  and either the ring or the border disappears. Shows how to check with
+  `baseline-overlay`. No change to emitted CSS.
 
 ## 0.5.1 — 2026-12-07
 

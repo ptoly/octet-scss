@@ -1,0 +1,135 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "../variables" as vars;
+
+// =============================================================================
+//  Baseline helpers: keep borders on the grid, and see the grid while you work.
+//  Both emit nothing until you include them. See docs/recipes/grid-borders.md.
+// =============================================================================
+
+// Which physical edges each $sides keyword covers.
+$_grid-border-sides: (
+  top:    (top),
+  bottom: (bottom),
+  block:  (top, bottom),
+  left:   (left),
+  right:  (right),
+  inline: (left, right),
+  all:    (top, right, bottom, left),
+);
+
+// One side's value from a 1–4 value padding shorthand (top right bottom left).
+@function _shorthand-side($shorthand, $edge) {
+  $count: list.length($shorthand);
+  $index: map.get((top: 1, right: 2, bottom: 3, left: 4), $edge);
+
+  @if $count == 1 {
+    @return list.nth($shorthand, 1);
+  }
+  @if $count == 2 {
+    @if $index == 1 or $index == 3 { @return list.nth($shorthand, 1); }
+    @return list.nth($shorthand, 2);
+  }
+  @if $count == 3 {
+    @if $index == 4 { @return list.nth($shorthand, 2); }
+    @return list.nth($shorthand, $index);
+  }
+  @return list.nth($shorthand, $index);
+}
+
+// -----------------------------------------------------------------------------
+//  grid-border: a border that doesn't push the layout off the grid
+//  ---------------------------------------------------------------------------
+//  A 1px border adds 1px to the box, so everything after it lands 1px off
+//  the baseline. This sets the border on $sides and takes $width back out of
+//  the same sides' padding, so the box keeps its on-grid size.
+//
+//    $sides    top, bottom, block (top + bottom), left, right, inline, all
+//    $padding  the padding the element would have WITHOUT the border, as a
+//              padding shorthand (1–4 values). Sass can't read padding set
+//              elsewhere, so pass it here. Only the bordered sides are
+//              emitted; include this after any `padding` shorthand.
+//
+//  e.g. @include grid-border(block, $padding: gridx(2) gridx(3));
+//       → border-top/bottom 1px; padding-top/bottom 15px. Left/right untouched.
+//
+//  A side with no padding (none given, or less than $width) can't give the
+//  border back, so it warns at compile time and leaves the padding alone. A
+//  padding Sass can't compare to $width (a var(), or rem against px) becomes
+//  calc(padding - width), unchecked.
+// -----------------------------------------------------------------------------
+@mixin grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null) {
+  @if meta.type-of($width) != "number" or math.is-unitless($width) {
+    @error "grid-border: $width must be a length, such as 1px (got #{meta.inspect($width)}).";
+  }
+  @if $padding != null and list.length($padding) > 4 {
+    @error "grid-border: $padding is a padding shorthand, 1–4 values (got #{meta.inspect($padding)}).";
+  }
+
+  $edges: ();
+  @each $side in $sides {
+    @if not map.has-key($_grid-border-sides, $side) {
+      @error "grid-border: unknown side `#{$side}`. Use top, bottom, block, left, right, inline or all.";
+    }
+    @each $edge in map.get($_grid-border-sides, $side) {
+      @if not list.index($edges, $edge) {
+        $edges: list.append($edges, $edge);
+      }
+    }
+  }
+
+  @each $edge in $edges {
+    border-#{$edge}: $width $style $color;
+
+    $pad: null;
+    @if $padding != null {
+      $pad: _shorthand-side($padding, $edge);
+    }
+
+    @if $pad == null {
+      @warn "grid-border: no $padding given for the #{$edge} side, so the #{$width} border adds to the box and pushes what follows off the grid. Pass $padding, or use an inset outline on a box that can't take focus (docs/recipes/grid-borders.md).";
+    } @else if meta.type-of($pad) == "number" and math.compatible($pad, $width) {
+      @if $pad < $width {
+        @warn "grid-border: padding-#{$edge} is #{$pad}, less than the #{$width} border, so it can't absorb it. Padding left as is; the box is now off the grid on that side.";
+      } @else {
+        padding-#{$edge}: $pad - $width;
+      }
+    } @else {
+      padding-#{$edge}: calc(#{$pad} - #{$width});
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+//  baseline-overlay: a development aid that draws the baseline grid
+//  ---------------------------------------------------------------------------
+//  A horizontal line every $step, over the whole page, shown only while
+//  <html> has the class (default `.show-grid`). Include it once, at the root
+//  of a development stylesheet; it emits nothing until you do.
+//
+//    @include baseline-overlay;               // every $grid-base (8px)
+//    @include baseline-overlay(24px);         // every body line, say
+//
+//  Lines sit on multiples of $step from the top of the page, so a box whose
+//  top is on the grid has its edge on a line. $offset shifts them down.
+//  Turn it on from the URL with a one-line script (see the recipe):
+//  ?grid adds the class.
+// -----------------------------------------------------------------------------
+@mixin baseline-overlay($step: vars.$grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid") {
+  html.#{$class} {
+    position: relative;   // the overlay covers the whole document, not just the viewport
+  }
+
+  html.#{$class}::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2147483647;   // above everything, nav and modals included: it's a dev aid
+    pointer-events: none;
+    background-image: linear-gradient(to bottom, $color 1px, transparent 1px);
+    background-position: 0 $offset;
+    background-size: 100% $step;
+  }
+}
