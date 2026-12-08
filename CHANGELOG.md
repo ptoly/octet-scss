@@ -15,6 +15,13 @@ exact version if that matters to you.
   fallback with a small fontTools script, and put it in the stacks at import
   (possible since 0.5.1). Says where Safari only goes halfway. From the
   author's portfolio. No change to emitted CSS.
+- New recipe, `docs/recipes/storybook.md`: Storybook's preview loads the
+  app's own entry stylesheet, so stories render on Octet's reset, tokens and
+  type instead of bare browser defaults. Covers configuring Octet in one
+  forwarding partial (a component's `.scss` that uses `octet-scss/abstracts`
+  directly silently gets the defaults), the grid overlay set to 8px, and why
+  the viewport tool doesn't exercise `touch-only`. Tested with Storybook 11
+  and Vite 8. Listed in the README's recipes. No change to emitted CSS.
 
 ## 0.5.1 — 2026-12-07
 

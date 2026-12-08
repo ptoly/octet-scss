@@ -185,6 +185,7 @@ Follow node_modules/octet-scss/CONVENTIONS.md for all styles.
 Step-by-step recipes live in [`docs/recipes/`](docs/recipes/):
 
 - [Radix Primitives](docs/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
+- [Storybook](docs/recipes/storybook.md): the preview loads your app's stylesheet, so stories render on Octet's reset, tokens and type, with Storybook's grid overlay set to the 8px baseline.
 - [Tailwind v4](docs/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
 - [Web font flicker (FOUT) without the layout shift](docs/recipes/web-fonts.md): load the font CSS early and give the stacks a local fallback sized to match, so text doesn't move when the web font arrives.
 
