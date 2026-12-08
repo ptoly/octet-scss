@@ -114,8 +114,8 @@ $_grid-border-sides: (
 //
 //  Lines sit on multiples of $step from the top of the page, so a box whose
 //  top is on the grid has its edge on a line. $offset shifts them down.
-//  Turn it on from the URL with a one-line script (see the recipe):
-//  ?grid adds the class.
+//  Keep it in a stylesheet only development loads; the recipe shows how to
+//  load it, and add the class, when the URL has ?grid.
 // -----------------------------------------------------------------------------
 @mixin baseline-overlay($step: vars.$grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid") {
   html.#{$class} {

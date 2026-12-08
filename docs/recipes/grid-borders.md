@@ -36,12 +36,47 @@ That emits a 1px border on all four sides and `padding: 15px` on each. The full 
 @include grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null);
 ```
 
-- **`$sides`**: `top`, `bottom`, `block` (top and bottom), `left`, `right`, `inline` (left and right), or `all`.
-- **`$padding`**: the padding the box would have *without* the border, written like the `padding` shorthand (one to four values). Sass can't read padding set somewhere else, so you pass it here. Only the bordered sides are written: `grid-border(block, $padding: gridx(2) gridx(3))` sets `padding-top` and `padding-bottom` to 15px and leaves left and right alone. Include it after any `padding` shorthand on the same rule, or the shorthand wins.
+- **`$sides`**: `top`, `bottom`, `block` (top and bottom), `left`, `right`, `inline` (left and right), or `all`. You can pass more than one: `grid-border(top left, …)`.
+- **`$width`**: the border width, and the amount taken back out of the padding. It must be a length, such as `1px` or `2px`; anything else is a compile error.
+- **`$style`**: any `border-style`: `solid`, `dashed`, `dotted`, and so on.
+- **`$color`**: any color, usually a token such as `var(--border-default)`. The default, `currentColor`, matches the text.
+- **`$padding`**: the padding the box would have *without* the border, written like the `padding` shorthand (one to four values). Sass can't read padding set somewhere else, so you pass it here. Pass the unbordered value, not the value minus the border: the mixin does the subtraction.
 
-**If a side has no padding,** there's nothing to take the border back from. `grid-border` warns at compile time and leaves that side's padding alone. That happens when you leave out `$padding`, or when it's smaller than `$width`. It doesn't write negative padding.
+Only the bordered sides get padding. Include the mixin **after** any `padding` shorthand on the same rule. A shorthand that comes later resets all four sides and puts the border's width back on the box.
 
-**If Sass can't compare the padding to the width,** such as `var(--pad)` or a `rem()` value against a px border, it writes `calc(padding - width)` and can't check it.
+```scss
+// All four sides: 1px border, padding 15px all round.
+.card {
+  @include grid-border(all, $color: var(--border-default), $padding: gridx(2));
+}
+
+// Top and bottom only: a divided row. padding-top and padding-bottom become
+// 15px; left and right keep the 24px from the shorthand above it.
+.row {
+  padding: gridx(2) gridx(3);
+  @include grid-border(block, $color: var(--border-default), $padding: gridx(2) gridx(3));
+}
+
+// Left and right only: a 2px dashed column rule. padding-left and
+// padding-right become 22px; top and bottom stay 16px.
+.aside {
+  padding: gridx(2) gridx(3);
+  @include grid-border(inline, 2px, dashed, var(--border-default), gridx(2) gridx(3));
+}
+```
+
+Left and right borders don't move anything off the baseline. They're there so a box keeps its width, and its text keeps its measure, with or without a border.
+
+### The warnings, and what to do about each
+
+`grid-border` never writes negative padding. When it can't keep the box on the grid, it says so at compile time:
+
+- **`no $padding given for the top side`** (or whichever side): you left out `$padding`, so the border adds to the box. Pass the box's unbordered padding as `$padding`. If the box really has no padding on that side and can't take focus, use the inset outline below. If it can take focus, give it padding of at least `$width` on that side.
+- **`padding-top is 0px, less than the 1px border`**: the padding is too small to give the border back, so it's left as is and the box is off the grid on that side. Same fixes: more padding, or the inset outline on a box that can't take focus.
+
+There's also a case with no warning. **If Sass can't compare the padding to the width,** such as `var(--pad)`, or a `rem()` value against a px border, it writes `calc(padding - width)` and can't check it. That's fine when you know the padding is at least the border width. If you're not sure, pass a px value instead.
+
+Wrong types are errors, not warnings: a `$width` that isn't a length, an unknown side, or a `$padding` with more than four values stops the build.
 
 Use `grid-border` on anything that can take focus: buttons, links, inputs, cards that are links. It's a real border, so the focus ring still works.
 
@@ -67,28 +102,66 @@ Outlines also only draw a full rectangle. For one side, use `grid-border`.
 
 ## Checking it: the baseline overlay
 
-`baseline-overlay` draws a line every `$grid-base` across the whole page while `<html>` has the class `show-grid`. It emits nothing until you include it, so keep it in a development-only stylesheet, or behind a flag in your build:
+`baseline-overlay` draws a line every `$grid-base` across the whole page while `<html>` has the class `show-grid`. It's a development aid. Keep it out of your production CSS: it emits nothing until you include it, so include it only in a stylesheet that production never loads.
+
+### Step 1. A development-only stylesheet
+
+Create `styles/dev.scss`, separate from your main stylesheet:
 
 ```scss
+// styles/dev.scss: development only. Never @use this from your main stylesheet.
 @use "octet-scss/abstracts" as *;
 
-@include baseline-overlay;            // a line every 8px
-// @include baseline-overlay(24px);   // or every 24px, one line of body copy
+@include baseline-overlay;
 ```
 
-Options: `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")`. Lines sit at multiples of `$step` from the top of the page. `$offset` moves them down.
+That draws a line every 8px. The options:
 
-To turn it on from the URL, add this to the `<head>`, before your stylesheet. With it, `?grid` on any page shows the overlay:
-
-```html
-<script>
-  if (new URLSearchParams(location.search).has('grid')) {
-    document.documentElement.classList.add('show-grid')
-  }
-</script>
+```scss
+@include baseline-overlay;                          // a line every $grid-base (8px)
+@include baseline-overlay(24px);                    // every 24px, one line of body copy
+@include baseline-overlay($offset: 4px);            // lines moved down 4px
+@include baseline-overlay($color: rgb(0 160 255 / 0.5));  // blue, for a pink design
 ```
 
-Or toggle the class from the browser console: `document.documentElement.classList.toggle('show-grid')`.
+The full signature is `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")`. Lines sit at multiples of `$step` from the top of the page, and `$offset` moves them all down. Use it when your content starts below something that isn't on the grid. `$class` changes the class that turns it on.
+
+If your project configures Octet with `@use "octet-scss/abstracts" with (…)`, use your own config file here instead, so `$grid-base` matches.
+
+### Step 2. Load it in development only
+
+With Vite, add this to your entry script (`main.js` or `main.ts`):
+
+```js
+if (import.meta.env.DEV && new URLSearchParams(location.search).has('grid')) {
+  import('./styles/dev.scss');
+  const html = document.documentElement;
+  const on = () => html.classList.contains('show-grid') || html.classList.add('show-grid');
+  on();
+  new MutationObserver(on).observe(html, { attributeFilter: ['class'] });
+}
+```
+
+`import.meta.env.DEV` is `false` in a production build, so Vite drops the whole block, and `dev.scss` with it. In development, `?grid` in the URL loads the stylesheet and adds the class.
+
+The `MutationObserver` keeps the class on. Anything that rewrites `<html>`'s `className` would otherwise remove it: a menu toggle that sets `html.className = 'is-locked'`, or a framework that renders the `<html>` element's classes. The observer watches the `class` attribute and adds `show-grid` back when it disappears. When the class is already there, `on` does nothing, so it doesn't loop.
+
+Without Vite, compile `dev.scss` to its own CSS file and have your dev server or template add it to the page, along with a plain `<script>` tag holding the same class-adding code. Production HTML must not include either one.
+
+### Step 3. Check it isn't in the build
+
+Build for production, then search the output for the class:
+
+```bash
+npm run build
+grep -rl "show-grid" dist/
+```
+
+No output means the overlay isn't in your build. If a file is listed, something imports `dev.scss` outside the `import.meta.env.DEV` check, or your main stylesheet includes `baseline-overlay`. Use your build's output folder if it isn't `dist/`, and the class name if you changed `$class`.
+
+### Step 4. Use it
+
+Open any page in development with `?grid` added to the URL: `http://localhost:5173/?grid`, or `/about?grid`. Lines appear every 8px (or every `$step`).
 
 With the overlay on, the top edge of a block that's on the grid sits on a line. After a plain 1px border, the next block's edge sits between lines; with either fix, it sits on one. The overlay is drawn above everything, but it doesn't catch clicks.
 

@@ -17,6 +17,16 @@ exact version if that matters to you.
   `files` in package.json, so every one of those links was broken in an
   installed copy. No change to emitted CSS.
 
+### Docs
+
+- `docs/recipes/grid-borders.md` covers every `grid-border` argument, with
+  `block`, `inline` and `all` examples, and what to do about each warning.
+  The overlay section now loads `baseline-overlay` in development only,
+  with a Vite example that keeps `.show-grid` on when something rewrites
+  `<html>`'s classes, and a grep to check a production build doesn't ship
+  it. The 0.6.0 version used an inline script in the `<head>`, which would
+  have gone to production too. No change to emitted CSS.
+
 ## 0.6.0 — 2026-12-08
 
 Borders that stay on the grid, an overlay that proves it, and hover styles
