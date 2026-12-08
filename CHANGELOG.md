@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## 0.6.1 — 2026-12-08
+
+### Fixed
+
+- `docs/` (recipes) is now included in the published package. The README,
+  CONVENTIONS.md, CHANGELOG.md and the comments in
+  `abstracts/layout/_baseline.scss` (including `grid-border`'s compile
+  warning) all point to `docs/recipes/`, but 0.6.0 left the folder out of
+  `files` in package.json, so every one of those links was broken in an
+  installed copy. No change to emitted CSS.
+
 ## 0.6.0 — 2026-12-08
 
 Borders that stay on the grid, an overlay that proves it, and hover styles
