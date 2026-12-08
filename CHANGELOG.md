@@ -26,6 +26,21 @@ exact version if that matters to you.
 Both are new mixins in `abstracts/layout/_baseline.scss`. No change to emitted
 CSS.
 
+### Fixed
+
+- Buttons (`.btn`, `.btn--primary`, `.btn--ghost`) used a bare `:hover`, so
+  on a phone the hover color stuck after a tap until you tapped somewhere
+  else. Their hover rules are now inside `hover-only`, the
+  `(hover: hover) and (pointer: fine)` query Octet uses everywhere else.
+  `.btn--primary:active` still applies on touch. Emitted CSS changes: the
+  three `:hover` rules are now wrapped in that media query.
+- The default link hover in `base` (`a:hover`, which applies
+  `--link-hover`) had the same sticky-tap problem, and is now inside
+  `hover-only` too. That was the last bare `:hover` in Octet. Links in the
+  starter theme's nav and footer already used `hover-only`, and they still
+  override it. Emitted CSS changes: `a:hover` is now wrapped in the media
+  query.
+
 ### Docs
 
 - New recipe, `docs/recipes/web-fonts.md`: web font flicker (FOUT) without

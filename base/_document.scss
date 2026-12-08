@@ -20,7 +20,9 @@ a {
 
   // --link-hover exists as a token precisely for this; without the rule it was
   // defined, re-branded by themes, and never actually applied.
-  &:hover {
-    color: var(--link-hover);
+  @include hover-only {
+    &:hover {
+      color: var(--link-hover);
+    }
   }
 }
