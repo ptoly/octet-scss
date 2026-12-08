@@ -6,25 +6,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
-## Unreleased
+## 0.6.0 — 2026-12-08
+
+Borders that stay on the grid, an overlay that proves it, and hover styles
+that let go after a tap. Plus three new recipes: web fonts without the
+jump, Storybook, and keeping borders on the grid.
 
 ### Added
 
-- `grid-border($sides, $width, $style, $color, $padding)`: a border that keeps
-  the box on the grid. A 1px border makes a box 1px taller per side, and every
-  block after it lands off the baseline. The mixin sets the border on `top`,
-  `bottom`, `block`, `left`, `right`, `inline` or `all`, and takes `$width`
-  back out of the same sides' padding. Sass can't read padding set elsewhere,
-  so you pass the unbordered padding as `$padding`. A side with no padding to
-  give warns at compile time instead of going negative.
-- `baseline-overlay($step, $color, $offset, $class)`: a development aid that
-  draws a line every `$grid-base` (or any `$step`) over the page while
-  `<html>` has `.show-grid`. It lives in `abstracts`, so it emits nothing
-  until you include it, and never ships by accident. A one-line script in
-  the recipe turns it on with `?grid` in the URL.
+- **`grid-border($sides, $width, $style, $color, $padding)`**
+  A 1px border adds 1px to the box, and everything below it slips off the
+  baseline. This mixin draws the border and takes the same width back out
+  of the padding, so the box stays on the grid.
+  - Sides: `top`, `bottom`, `block`, `left`, `right`, `inline` or `all`.
+  - Pass the unbordered padding as `$padding`. Sass can't see padding set
+    somewhere else.
+  - No padding to give on a side? You get a compile warning, not a
+    negative value.
 
-Both are new mixins in `abstracts/layout/_baseline.scss`. No change to emitted
-CSS.
+- **`baseline-overlay($step, $color, $offset, $class)`**
+  Draws a line every `$grid-base` (or any `$step`) across the page while
+  `<html>` has `.show-grid`. It lives in `abstracts`, so it outputs nothing
+  until you include it. The recipe adds `?grid` to the URL with one line
+  of script.
+
+Both live in `abstracts/layout/_baseline.scss`. Nothing changes in the CSS
+you already ship.
+
+Found by turning the grid on and watching a one-pixel border push a whole
+page off the line. It only takes one.
 
 ### Fixed
 
@@ -68,6 +78,20 @@ CSS.
   and assistants following the checklist would write plain borders and
   drift off the grid. Also added to the done checklist and the "check
   `abstracts` first" list. No change to emitted CSS.
+
+### Upgrading
+
+Nothing breaks. Two things to know:
+
+- On touch screens, `.btn`, `.btn--primary`, `.btn--ghost` and plain links
+  no longer show their hover color after a tap. On a mouse or trackpad,
+  nothing changes. If your theme restyles one of these hovers with a bare
+  `:hover`, it still wins, but it still sticks on touch: wrap it in
+  `@include hover-only { … }` to match.
+- To keep bordered boxes on the grid, replace `border` + `padding` with
+  `@include grid-border($sides, $padding: …)`, passing the padding the box
+  had without the border. Build without `--quiet` afterwards, so you see any
+  warnings it gives. Details in `docs/recipes/grid-borders.md`.
 
 ## 0.5.1 — 2026-12-07
 
