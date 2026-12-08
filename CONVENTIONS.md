@@ -81,6 +81,22 @@ Your entry file is a list of `@use` lines, in this order:
   between blocks stays `margin-bottom` on the block above.
 - Vertical values: `gridx($n)` or `scaled-spacing()` (stepped, stays on the
   8pt baseline). Horizontal values: `fluid-gutter()` (fluid).
+- **Borders stay on the grid.** A border adds its width to the box, and every
+  block after it lands off the baseline. On a box whose height comes from its
+  content:
+  - Use `@include grid-border($sides, …, $padding: …)`, never a plain
+    `border`. Put it in the rule that sets the box's padding, and pass that
+    padding as `$padding`. It takes the border's width back out of the
+    padding.
+  - For a full border on a box that **can't take focus**, you may use
+    `outline: 1px solid …; outline-offset: -1px` instead. It takes no space.
+    **Never on a focusable element** (button, link, input, anything with
+    `tabindex`): Octet's focus ring is an outline, and one replaces the other.
+  - Padding that steps with `scaled-spacing()`: use the outline if the box
+    can't take focus. If it can, ask the person you're working with.
+  - A box with a fixed height (a control at the shared height) needs neither:
+    `box-sizing: border-box` already includes the border.
+  - A `grid-border` compile warning is a bug. Fix it; don't silence it.
 - **Don't** create a second spacing file, or a new layer of spacing mixins or
   variables. Extend `_theme-spacing.scss`.
 
@@ -122,6 +138,20 @@ Your entry file is a list of `@use` lines, in this order:
 
 // _card.scss: no, this belongs in _theme-spacing.scss
 @mixin card-gutter { … }
+
+// _theme-spacing.scss: yes (16px padding, minus the 1px border on each side)
+.callout {
+  @include grid-border(all, $color: var(--border-default), $padding: gridx(2));
+}
+
+// _panel.scss: yes (not focusable, so an inset outline; takes no space)
+.panel {
+  outline: 1px solid var(--border-default);
+  outline-offset: -1px;
+}
+
+// _card.scss: no, the border pushes every block after the card off the grid
+.card { border: 1px solid var(--border-default); padding: gridx(2); }
 
 // _form.scss: no, a vertical stack never uses gap
 .form__fields { display: flex; flex-direction: column; gap: 24px; }
@@ -206,6 +236,7 @@ select,
 1. Check `abstracts` first. It likely has it: `gridx`, `rem`,
    `scaled-spacing`, `fluid-gutter`, `fluid-font-size`, `from` / `until`,
    `hover-only`, `elevation`, `transition`, `focus-visible`, `sr-only`,
+   `grid-border`, `baseline-overlay`,
    `$radius-*`, `$z-*`, `$duration-*`. Full list in the
    [README](README.md#mixins--functions).
 2. Add a new token or mixin only when the same value repeats across several
@@ -220,6 +251,7 @@ select,
 - [ ] Shared sizing and alignment in `_theme-layout.scss`; like controls share one height
 - [ ] No raw color values in components
 - [ ] Vertical sizes from `gridx()` / `scaled-spacing()`
+- [ ] Borders on content-height boxes use `grid-border`, or an inset outline on boxes that can't take focus; no `grid-border` warnings
 - [ ] Hover inside `hover-only`
 - [ ] No raw `@media` width queries; `from()` / `until()` with `$breakpoints`
 - [ ] BEM names; state on attributes; no ID selectors

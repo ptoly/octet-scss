@@ -49,6 +49,10 @@ convention changes, update both, and keep CONVENTIONS.md literal and terse.
   points (rail width, etc.) belong to the theme, not the core
 - Color: neutral + primary/secondary/tertiary ramps feeding semantic tokens
   (`var(--brand)`, `var(--text-primary)`, …). No `gray()` helpers
+- Borders on content-height boxes use `grid-border` (the width comes back
+  out of the padding), or `outline` + `outline-offset: -1px` on boxes that
+  can't take focus. Never the outline on focusable elements: the focus ring
+  is an outline too
 - BEM class names (see "Naming conventions" in the README)
 - Configurable values are `!default`, set with `@use "octet-scss/abstracts" with (…)`
 

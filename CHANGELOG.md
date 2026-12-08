@@ -47,6 +47,12 @@ CSS.
   focusable elements because Octet's focus ring is an outline too: one wins
   and either the ring or the border disappears. Shows how to check with
   `baseline-overlay`. No change to emitted CSS.
+- `CONVENTIONS.md` has a border rule, in section 3: borders on boxes whose
+  height comes from their content use `grid-border`, or an inset outline on
+  boxes that can't take focus, never on focusable ones. Without it, people
+  and assistants following the checklist would write plain borders and
+  drift off the grid. Also added to the done checklist and the "check
+  `abstracts` first" list. No change to emitted CSS.
 
 ## 0.5.1 — 2026-12-07
 
