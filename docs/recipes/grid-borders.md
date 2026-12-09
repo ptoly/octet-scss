@@ -4,7 +4,7 @@ Octet sizes things in steps of `$grid-base` (8px), so a block's top and bottom l
 
 This recipe gives two fixes, and shows how to see the grid so you can check them.
 
-Built and tested with Octet 0.5.1 in Chrome.
+Built and tested in Chrome on the pre-release code for Octet 0.6.0, the version that added `grid-border` and `baseline-overlay`.
 
 ## The problem, measured
 
@@ -157,7 +157,7 @@ npm run build
 grep -rl "show-grid" dist/
 ```
 
-No output means the overlay isn't in your build. If a file is listed, something imports `dev.scss` outside the `import.meta.env.DEV` check, or your main stylesheet includes `baseline-overlay`. Use your build's output folder if it isn't `dist/`, and the class name if you changed `$class`.
+No output means the overlay isn't in your build. If a file is listed, something imports `dev.scss` outside the `import.meta.env.DEV` check, or your main stylesheet includes `baseline-overlay`. Use your build's output folder if it isn't `dist/`, and the class name if you changed `$class`. If your app prerenders pages or builds for SSR, grep that output folder too, not just `dist/`.
 
 ### Step 4. Use it
 
@@ -181,6 +181,6 @@ Octet's reset sets `box-sizing: border-box`, so a box with a fixed `height` alre
 
 ## Status
 
-Tested with Octet 0.5.1 in Chrome: plain borders, `grid-border` and the inset outline measured as in the table above, the focus-ring collision on a focused `<button>`, and the overlay toggled by `?grid`. The mixins' compile-time warnings and errors were checked with Dart Sass 1.108.
+Tested in Chrome before the 0.6.0 release, on the commit that added these mixins (the package version still read 0.5.1 then; the mixins shipped in 0.6.0 unchanged): plain borders, `grid-border` and the inset outline measured as in the table above, the focus-ring collision on a focused `<button>`, and the overlay toggled by `?grid`. The mixins' compile-time warnings and errors were checked with Dart Sass 1.108.
 
-The development-only loader in step 2 was tested with Octet 0.6.1 and Vite 8.3.5: `?grid` showed the overlay in development. The production-build check in step 3 hasn't been run against a real build yet.
+The development-only loader in step 2 was tested with Octet 0.6.1 and Vite 8.3.5: `?grid` showed the overlay in development. The step 3 check was run on a real app (a Vite 8.3.5 + React site with Dart Sass 1.106.1, on Octet 0.6.1) that follows steps 1 and 2 exactly: `grep -rl "show-grid"` over the client build and the SSR prerender output found nothing, and the build had no chunk for `dev.scss`.

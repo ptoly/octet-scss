@@ -6,6 +6,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## 0.6.2 — 2026-12-09
+
+### Fixed
+
+- `docs/recipes/grid-borders.md` said it was built and tested with Octet
+  0.5.1, but `grid-border` and `baseline-overlay` arrived in 0.6.0. The
+  tests ran on the 0.6.0 code before release, while the package version
+  still read 0.5.1. The recipe now says so.
+- The recipe's production-build check (step 3) has now been run on a real
+  Vite app: the client build and the SSR prerender output had no
+  `show-grid`, and no chunk for `dev.scss`. The recipe no longer says the
+  check is untested.
+- Step 3 now says to grep the prerender or SSR output folder as well as
+  `dist/`. An app that renders on the server writes HTML and CSS there
+  too, and the recipe only mentioned `dist/`.
+
+No change to emitted CSS.
+
 ## 0.6.1 — 2026-12-08
 
 ### Fixed
