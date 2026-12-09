@@ -2,21 +2,40 @@
 
 Octet sizes things in steps of `$grid-base` (8px), so a block's top and bottom land on the baseline. A border breaks that. A box with 16px of padding and a 1px border is 2px taller than the same box without one, and everything after it moves down 2px. Two bordered cards in a column put the third block 4px off the grid.
 
-This recipe gives two fixes, and shows how to see the grid so you can check them.
+This recipe shows how to find the boxes that drift, gives two fixes, and shows how to see the grid so you can check them.
 
 Built and tested in Chrome on the pre-release code for Octet 0.6.0, the version that added `grid-border` and `baseline-overlay`.
 
 ## The problem, measured
 
-Three boxes in a column, each with 16px padding, a 24px line of text, and a 16px margin below:
+Three boxes in a column, each with 16px padding, a 24px line of text, and a 16px margin below. Positions are measured from the top of the first box:
 
 | Boxes | Height of each | Where the third box starts |
 | --- | --- | --- |
-| `border: 1px solid` | 58px | 164px, 4px off the grid |
-| `grid-border(all, …)` | 56px | 160px, on the grid |
-| `outline` + `outline-offset: -1px` | 56px | 160px, on the grid |
+| `border: 1px solid` | 58px | 148px, 4px off the grid |
+| `grid-border(all, …)` | 56px | 144px, on the grid |
+| `outline` + `outline-offset: -1px` | 56px | 144px, on the grid |
 
 Each plain border adds 2px to its box, and every block after it carries the extra.
+
+## Find the boxes
+
+Wiring up the overlay doesn't fix anything. You have to find the borders first. Search your stylesheets for the declarations that add height:
+
+```bash
+grep -rnE "border(-top|-bottom|-block(-start|-end)?|-width)?\s*:" src --include=*.scss --include=*.css
+```
+
+Use your own source folder if it isn't `src/`. Borders set by your own mixins, in inline styles, or by a component library won't show up here, so check those by hand.
+
+For each match, decide:
+
+- **Skip it** if it's `border: 0`, `border: none`, or the box has a fixed `height` or `block-size` (see "A fixed height doesn't need it" below).
+- **Skip it** if the element is inline, such as a link or a `span` with an underline border. Borders on inline boxes don't change the line's height.
+- **Skip it** if it's a left or right border only. Those don't move the baseline. Convert them anyway if you want the box to keep its width.
+- **Convert it** if the box's height comes from its content. Use `grid-border` if the box can take focus (Fix 1), or the inset outline if it can't (Fix 2).
+
+Then check each converted box with the overlay (see "Checking it" below). With `?grid` on, measure the box in DevTools: its height should be a multiple of `$grid-base`.
 
 ## Fix 1: `grid-border` (any box)
 

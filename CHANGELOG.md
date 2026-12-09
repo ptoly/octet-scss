@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## Unreleased
+
+### Docs
+
+- `docs/recipes/grid-borders.md` now starts with a "Find the boxes"
+  step: a search for the border declarations that add height, and which
+  matches to skip or convert. The recipe said how to fix a box and how to
+  see the grid, but not how to find the boxes, so a project could wire up
+  `?grid` and fix nothing.
+- The recipe's table gave the third box's position as 160px and 164px,
+  which counted 16px of page offset it never mentioned. It now measures
+  from the top of the first box: 144px on the grid, 148px with plain
+  borders.
+
+No change to emitted CSS.
+
 ## 0.6.2 — 2026-12-09
 
 ### Fixed
