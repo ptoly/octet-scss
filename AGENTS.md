@@ -20,11 +20,21 @@ Read it before changing anything public.
 - `sections/`, `pages/`: demo content, pulled in by `main.scss` for the full
   showcase
 - `assets/`: README logo only. Left out of the npm package
+- `docs/humans/`: reasoning and how-to for people (`vertical-rhythm.md`,
+  `recipes/` with its `images/`)
+- `docs/ai/conventions.md`: rules for agents in projects that *use* Octet.
+  `CONVENTIONS.md` at the root is a one-line stub pointing there, kept so
+  existing projects' pointers still work; don't delete it
+- `AGENTS.md` (this file): rules for agents working *on* Octet. `CLAUDE.md`
+  is just `@AGENTS.md`. Neither ships in the npm package
 
 ## Conventions (settled; follow them, don't re-argue them)
-The user-facing version of these rules is `CONVENTIONS.md`, written for
-people and AI assistants working in projects that use octet-scss. When a
-convention changes, update both, and keep CONVENTIONS.md literal and terse.
+The user-facing version of these rules is `docs/ai/conventions.md`, written
+for AI assistants (and people) working in projects that use octet-scss. When
+a convention changes, update both, and keep conventions.md literal and terse.
+One place per rule: when a doc in `docs/humans/` covers a rule that's in
+conventions.md, the rule stays in conventions.md and the human doc explains
+why and links to it.
 
 - CSS custom properties for runtime values. SCSS variables for compile-time
   values (breakpoints, because media queries can't read `var()`)

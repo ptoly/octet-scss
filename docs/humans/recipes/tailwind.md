@@ -473,7 +473,7 @@ To check a production build, run `npm run build`. You should see `built in` foll
 
 ## Rules for using both
 
-1. **Octet owns the space between blocks.** Use Octet's spacing, not `mt-*` or `mb-*` utilities. Octet's rule is margin-bottom only, and utilities would break it.
+1. **Octet owns the space between blocks.** Use Octet's spacing, not `mt-*` or `mb-*` utilities. Octet's [rule is margin-bottom only](../../ai/conventions.md#3-spacing), and utilities would break it.
 2. **Tailwind owns the inside of components.** Padding, gap, grid, flex, color, radius.
 3. **Use semantic colors.** Reach for `bg-surface-card` and `text-text-secondary` before the raw ramps like `bg-primary-500`.
 4. **Check the 44px floor.** Tailwind doesn't enforce touch target size. See the button gotcha below.

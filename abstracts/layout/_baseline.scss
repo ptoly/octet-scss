@@ -6,7 +6,8 @@
 
 // =============================================================================
 //  Baseline helpers: keep borders on the grid, and see the grid while you work.
-//  Both emit nothing until you include them. See docs/recipes/grid-borders.md.
+//  Both emit nothing until you include them.
+//  See docs/humans/recipes/grid-borders.md.
 // =============================================================================
 
 // Which physical edges each $sides keyword covers.
@@ -89,7 +90,7 @@ $_grid-border-sides: (
     }
 
     @if $pad == null {
-      @warn "grid-border: no $padding given for the #{$edge} side, so the #{$width} border adds to the box and pushes what follows off the grid. Pass $padding, or use an inset outline on a box that can't take focus (docs/recipes/grid-borders.md).";
+      @warn "grid-border: no $padding given for the #{$edge} side, so the #{$width} border adds to the box and pushes what follows off the grid. Pass $padding, or use an inset outline on a box that can't take focus (docs/humans/recipes/grid-borders.md).";
     } @else if meta.type-of($pad) == "number" and math.compatible($pad, $width) {
       @if $pad < $width {
         @warn "grid-border: padding-#{$edge} is #{$pad}, less than the #{$width} border, so it can't absorb it. Padding left as is; the box is now off the grid on that side.";

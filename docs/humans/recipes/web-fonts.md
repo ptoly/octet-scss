@@ -137,8 +137,9 @@ In your theme's `_typography.scss`, one `@font-face` per web font. The family na
 ```scss
 // Fallback fonts sized to match the web fonts. Text paints in these until the
 // web fonts arrive; the overrides make each take up the same space, so lines
-// don't reflow on the swap. Measured with measure_fallback.py (docs/recipes/
-// web-fonts.md): body weight vs Arial / Georgia. Re-measure if the fonts change.
+// don't reflow on the swap. Measured with measure_fallback.py (octet-scss
+// docs/humans/recipes/web-fonts.md): body weight vs Arial / Georgia.
+// Re-measure if the fonts change.
 @font-face {
   font-family: body-fallback;
   src: local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Helvetica");

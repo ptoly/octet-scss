@@ -2,7 +2,7 @@
 
 Octet sizes things in steps of `$grid-base` (8px), so a block's top and bottom land on the baseline. A border breaks that. A box with 16px of padding and a 1px border is 2px taller than the same box without one, and everything after it moves down 2px. Two bordered cards in a column put the third block 4px off the grid.
 
-This recipe shows how to find the boxes that drift, gives two fixes, and shows how to see the grid so you can check them.
+This recipe shows how to find the boxes that drift, gives two fixes, and shows how to see the grid so you can check them. The rule itself, including which fix goes on which box, is in [the conventions](../../ai/conventions.md#3-spacing) under "Borders stay on the grid". This recipe explains why, and how.
 
 Built and tested in Chrome on the pre-release code for Octet 0.6.0, the version that added `grid-border` and `baseline-overlay`.
 

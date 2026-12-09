@@ -1,14 +1,15 @@
 # octet-scss conventions
 
-Rules for writing styles in a project built on octet-scss, by a person or an
-AI coding assistant. Written to be followed literally. The [README](README.md)
-explains the reasoning; this file is the checklist.
+Rules for writing styles in a project built on octet-scss, written for AI
+coding assistants and meant to be followed literally. People can use it as a
+checklist too. The reasoning lives in the [README](../../README.md) and in
+[`docs/humans/`](../humans/); this file is the checklist.
 
 **Using an AI assistant?** Add this line to your project's `CLAUDE.md`,
 `AGENTS.md`, or equivalent:
 
 ```
-Follow node_modules/octet-scss/CONVENTIONS.md for all styles.
+Follow node_modules/octet-scss/docs/ai/conventions.md for all styles.
 ```
 
 ## 1. Where things live
@@ -16,7 +17,7 @@ Follow node_modules/octet-scss/CONVENTIONS.md for all styles.
 | Location | Owner | Rule |
 | --- | --- | --- |
 | `node_modules/octet-scss/` | the framework | Never edit. Update it with npm. |
-| Your theme folder (copied from `starter-theme/`) | you | Edit freely. Setup steps: [`starter-theme/README.md`](starter-theme/README.md#quick-start). Copy the folder; don't `@use "octet-scss/starter-theme"`. |
+| Your theme folder (copied from `starter-theme/`) | you | Edit freely. Setup steps: [`starter-theme/README.md`](../../starter-theme/README.md#quick-start). Copy the folder; don't `@use "octet-scss/starter-theme"`. |
 | `<theme>/_theme-spacing.scss` | you | The only spacing file. See section 3. |
 | `<theme>/_theme-layout.scss` | you | The only layout file. See section 4. |
 | `<theme>/_brand.scss` | you | Palette overrides, as custom properties in `:root`. |
@@ -194,7 +195,7 @@ select,
 
 The outside of anything that stacks stays on `$grid-base`. Half-steps are
 allowed only inside a box whose height is fixed on the grid. The reasoning:
-[`docs/vertical-rhythm.md`](docs/vertical-rhythm.md).
+[`docs/humans/vertical-rhythm.md`](../humans/vertical-rhythm.md).
 
 - **Text in the flow** (p, li, captions, labels outside a fixed-height
   control): line-height is a multiple of `$grid-base`, such as 16px on 24px
@@ -270,7 +271,7 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
    `hover-only`, `elevation`, `transition`, `focus-visible`, `sr-only`,
    `grid-border`, `baseline-overlay`,
    `$radius-*`, `$z-*`, `$duration-*`. Full list in the
-   [README](README.md#mixins--functions).
+   [README](../../README.md#mixins--functions).
 2. Add a new token or mixin only when the same value repeats across several
    components, and ask the person you're working with first.
 

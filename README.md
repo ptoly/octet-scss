@@ -10,7 +10,7 @@ I built this because I kept rebuilding it. Every project opened the same way —
 
 Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet-SCSS keeps that unit end to end, so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
 
-The grid is the other half. One 8px base (halved to 4px if you want finer refinement) drives spacing and type together — so vertical rhythm lines up across blocks instead of by accident. Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up. How the 8 and the 4 work together: [Vertical rhythm: the two-part rule](docs/vertical-rhythm.md).
+The grid is the other half. One 8px base (halved to 4px if you want finer refinement) drives spacing and type together — so vertical rhythm lines up across blocks instead of by accident. Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up. How the 8 and the 4 work together: [Vertical rhythm: the two-part rule](docs/humans/vertical-rhythm.md).
 
 *One tradeoff, handled: px honors browser zoom — which satisfies WCAG 1.4.4, Resize Text — but not a user's default font-size preference. So body copy is the deliberate exception: reading text (p, lists, captions) is sized with `rem()` — still authored in px — so it honors that preference too. UI chrome and display type stay in px.*
 
@@ -174,21 +174,31 @@ Then delete the chrome you don't need (nav, footer, the app shell rules). Keep `
 
 ### Working with an AI coding assistant
 
-[`CONVENTIONS.md`](CONVENTIONS.md) is the rulebook in checklist form: where styles live, spacing, units, color, naming, and what to check before adding a token. It ships with the package, so point your assistant at it with one line in your project's `CLAUDE.md`, `AGENTS.md` or equivalent:
+[`docs/ai/conventions.md`](docs/ai/conventions.md) is the rulebook in checklist form: where styles live, spacing, units, color, naming, and what to check before adding a token. It ships with the package, so point your assistant at it with one line in your project's `CLAUDE.md`, `AGENTS.md` or equivalent:
 
 ```
-Follow node_modules/octet-scss/CONVENTIONS.md for all styles.
+Follow node_modules/octet-scss/docs/ai/conventions.md for all styles.
 ```
+
+Already pointing at `node_modules/octet-scss/CONVENTIONS.md`? That file is now a one-line pointer to the new path, so it still works. Update the line when you can.
 
 ### Using Octet with other tools
 
-Step-by-step recipes live in [`docs/recipes/`](docs/recipes/):
+Step-by-step recipes live in [`docs/humans/recipes/`](docs/humans/recipes/):
 
-- [Keeping borders on the grid](docs/recipes/grid-borders.md): `grid-border` takes a border's width back out of the padding, an inset outline does the same for boxes that can't take focus, and `baseline-overlay` shows the grid so you can check.
-- [Radix Primitives](docs/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
-- [Storybook](docs/recipes/storybook.md): the preview loads your app's stylesheet, so stories render on Octet's reset, tokens and type, with Storybook's grid overlay set to the 8px baseline.
-- [Tailwind v4](docs/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
-- [Web font flicker (FOUT) without the layout shift](docs/recipes/web-fonts.md): load the font CSS early and give the stacks a local fallback sized to match, so text doesn't move when the web font arrives.
+- [Keeping borders on the grid](docs/humans/recipes/grid-borders.md): `grid-border` takes a border's width back out of the padding, an inset outline does the same for boxes that can't take focus, and `baseline-overlay` shows the grid so you can check.
+- [Radix Primitives](docs/humans/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
+- [Storybook](docs/humans/recipes/storybook.md): the preview loads your app's stylesheet, so stories render on Octet's reset, tokens and type, with Storybook's grid overlay set to the 8px baseline.
+- [Tailwind v4](docs/humans/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
+- [Web font flicker (FOUT) without the layout shift](docs/humans/recipes/web-fonts.md): load the font CSS early and give the stacks a local fallback sized to match, so text doesn't move when the web font arrives.
+
+## Docs
+
+The docs are split by who reads them:
+
+- [`docs/humans/`](docs/humans/): the reasoning and the how-to. Why the rules are what they are ([Vertical rhythm](docs/humans/vertical-rhythm.md)), and step-by-step [recipes](docs/humans/recipes/).
+- [`docs/ai/`](docs/ai/): rules written to be followed literally, for AI assistants in projects that *use* Octet. [`conventions.md`](docs/ai/conventions.md) is the file to point yours at. Where a human doc and this file cover the same rule, the rule lives here and the human doc links to it.
+- [`AGENTS.md`](AGENTS.md): instructions for AI agents working *on* Octet itself, following the [AGENTS.md](https://agents.md) convention. `CLAUDE.md` just imports it. It isn't in the npm package.
 
 ## Token & mixin reference
 
@@ -228,7 +238,7 @@ The values are Sass maps in abstracts (`$primary`, `$secondary`, `$tertiary`, `$
 | `hover-only` / `touch-only`                                  | `(hover: hover) and (pointer: fine)` / `(hover: none)`       |
 | `display-grid`                                               | `display: grid` + a scaled gap                               |
 | `max-width`                                                  | Centered container capped at `$layout-max-width`             |
-| `grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null)` | Border on `top` / `bottom` / `block` / `left` / `right` / `inline` / `all`, with `$width` taken back out of the same sides' padding so the box stays on the grid. Pass the box's unbordered padding as `$padding` (shorthand); a side with none warns at compile time. See [Keeping borders on the grid](docs/recipes/grid-borders.md) |
+| `grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null)` | Border on `top` / `bottom` / `block` / `left` / `right` / `inline` / `all`, with `$width` taken back out of the same sides' padding so the box stays on the grid. Pass the box's unbordered padding as `$padding` (shorthand); a side with none warns at compile time. See [Keeping borders on the grid](docs/humans/recipes/grid-borders.md) |
 | `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")` | Development aid: a line every `$step` over the page while `<html>` has `.show-grid`. Include once, in a dev stylesheet |
 | `elevation($elevation)`                                      | Layered box-shadow, nine graduated levels                    |
 | `transition($properties: all, $duration: $duration-base, $easing: $ease-standard)` | Token-based transition (turned off under reduced-motion by the reset in `base`)|

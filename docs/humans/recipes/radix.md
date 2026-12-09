@@ -44,8 +44,8 @@ The CSS for the whole test page, including Octet's `base` and `components` layer
 ## Rules
 
 1. **Wrap each primitive in a local component.** The rest of the app never imports Radix directly. Swapping to React Aria later touches one folder.
-2. **Style with BEM classes and attribute selectors.** Pass `className` to each Radix part. Radix sets `data-state`, `data-disabled` and `data-orientation`, which fits Octet's rule that state lives on attributes.
-3. **Put each rule in the file its property belongs to.** Margin, padding and gap in `_theme-spacing.scss`. Size, flex, grid and position in `_theme-layout.scss`. Color, type and borders in the component's own partial.
+2. **Style with BEM classes and attribute selectors.** Pass `className` to each Radix part. Radix sets `data-state`, `data-disabled` and `data-orientation`, which fits Octet's rule that [state lives on attributes](../../ai/conventions.md#9-naming).
+3. **Put each rule in the file its property belongs to.** Margin, padding and gap in `_theme-spacing.scss`. Size, flex, grid and position in `_theme-layout.scss`. Color, type and borders in the component's own partial. The full rule is in [the conventions](../../ai/conventions.md#1-where-things-live).
 4. **Animate with Radix's CSS variables.** For example `--radix-accordion-content-height`. Wrap the animation in `prefers-reduced-motion`. Animating height this way is the one exception to the "no height rules" convention. Say so in the partial.
 5. **Don't rely on DOM nesting.** Portaled parts (Dialog, Select, Popover) render outside your app root. Style them from global tokens and their own BEM classes, never from a parent selector.
 6. **Keep the accessibility floors.** 16px type, 44px targets, 3:1 control borders, visible focus. Radix gives you behavior, not contrast or target size.

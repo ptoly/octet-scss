@@ -10,16 +10,16 @@ exact version if that matters to you.
 
 ### Docs
 
-- New `docs/vertical-rhythm.md`: the two-part rule. Boxes that stack stay
-  on `$grid-base`; half-steps are for the inside of fixed-height components
-  and horizontal values. Strict 8s made small components like badges look
+- New `docs/humans/vertical-rhythm.md`: the two-part rule. Boxes that
+  stack stay on `$grid-base`; half-steps are for the inside of fixed-height
+  components and horizontal values. Strict 8s made small components like badges look
   swollen, and a global 4px base loosened the whole page.
-- `CONVENTIONS.md` gets the same rule in checklist form (under section 5),
-  with three done-checklist items, so an AI assistant applies it from the
+- `docs/ai/conventions.md` gets the same rule in checklist form (under
+  section 5), with three done-checklist items, so an AI assistant applies it from the
   start. It also covers two traps the borders recipe didn't: smaller text
   nested in a line, and a small box sitting on a text baseline. Both make a
   line taller than its line-height.
-- `docs/recipes/grid-borders.md` now starts with a "Find the boxes"
+- `docs/humans/recipes/grid-borders.md` now starts with a "Find the boxes"
   step: a search for the border declarations that add height, and which
   matches to skip or convert. The recipe said how to fix a box and how to
   see the grid, but not how to find the boxes, so a project could wire up
@@ -28,6 +28,31 @@ exact version if that matters to you.
   which counted 16px of page offset it never mentioned. It now measures
   from the top of the first box: 144px on the grid, 148px with plain
   borders.
+- The docs are now organized by who reads them:
+  - `docs/humans/` has the reasoning and the how-to:
+    `vertical-rhythm.md` and `recipes/` (with its images).
+  - `docs/ai/conventions.md` (was `CONVENTIONS.md`) has the rules for AI
+    assistants in projects that use Octet, written to be followed
+    literally.
+  - `AGENTS.md` at the root has the instructions for agents working on
+    Octet itself. It follows the AGENTS.md standard, so any agent finds
+    it, not just Claude; `CLAUDE.md` is now one line, `@AGENTS.md`.
+    Neither file ships in the package.
+
+  Why: people want to know why a rule exists, agents need rules stated
+  literally, and the two kept getting mixed in one file. Each rule now
+  lives in one place: where a human doc and `docs/ai/conventions.md`
+  covered the same rule, the rule stays in the conventions file, and the
+  human doc explains why and links to it. `vertical-rhythm.md` and the
+  grid-borders, Radix and Tailwind recipes now link to the conventions
+  instead of restating them.
+  `grid-border`'s compile warning and the header comment in
+  `abstracts/layout/_baseline.scss` now give the recipe's new path,
+  `docs/humans/recipes/grid-borders.md`.
+- `CONVENTIONS.md` stays at the root as a one-line pointer to
+  `docs/ai/conventions.md`, so a project whose `CLAUDE.md` or `AGENTS.md`
+  says "Follow node_modules/octet-scss/CONVENTIONS.md" still works. Point
+  it at the new path when you can.
 
 No change to emitted CSS.
 

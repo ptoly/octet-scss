@@ -73,7 +73,7 @@ Your app loads one stylesheet, for example `my-vite-app/src/styles/main.scss`. I
 @use "octet-scss/utilities";     // last, so utilities win
 ```
 
-If you copied the starter theme, your entry is the theme's `main.scss` from step 3 of [its quick start](../../starter-theme/README.md#quick-start). Use that one.
+If you copied the starter theme, your entry is the theme's `main.scss` from step 3 of [its quick start](../../../starter-theme/README.md#quick-start). Use that one.
 
 ### Step 4. Create `my-vite-app/.storybook/main.ts`
 
