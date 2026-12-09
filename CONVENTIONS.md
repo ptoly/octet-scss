@@ -206,7 +206,10 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
   `inline-flex`). Inside, half-steps (`gridx(0.5)`, `gridx(1.5)`) are allowed
   for `padding-inline` and `gap`.
 - **Content-height boxes** (card, row, panel, list item, accordion item):
-  no half-steps in vertical spacing or line-heights inside them. If a design
+  line-heights inside stay on `$grid-base`. Vertical half-steps are allowed
+  only in pairs that add up to the grid, such as `padding-block: gridx(1.5)`
+  (12px top + 12px bottom = 24px). A single half-step, or half-steps that
+  don't pair up, puts every block after the box off the grid. If a design
   calls for one, ask the person you're working with.
 - **Horizontal values** (`padding-inline`, inline `gap`) never move the
   baseline. Half-steps are allowed in any component.
@@ -280,7 +283,7 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
 - [ ] Shared sizing and alignment in `_theme-layout.scss`; like controls share one height
 - [ ] No raw color values in components
 - [ ] Vertical sizes from `gridx()` / `scaled-spacing()`
-- [ ] Every stacked box is a multiple of `$grid-base` tall; half-steps only inside fixed-height components or in horizontal values
+- [ ] Every stacked box is a multiple of `$grid-base` tall; half-steps only inside fixed-height components, in horizontal values, or in vertical pairs that add up to the grid
 - [ ] No smaller text nested in a line of text; size set on the block with a class
 - [ ] Small components have a fixed `block-size` on the grid; inline ones use `vertical-align: top`
 - [ ] Borders on content-height boxes use `grid-border`, or an inset outline on boxes that can't take focus; no `grid-border` warnings
