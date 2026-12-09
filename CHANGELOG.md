@@ -11,6 +11,25 @@ exact version if that matters to you.
 Body text on the grid, docs split by who reads them, and the two-part
 rule for when 4px half-steps are fine.
 
+### Added
+
+- **`grid-media($fit, $max-width, $step)`**, in `abstracts/layout`, next
+  to `grid-border`. An image is as tall as its width times its aspect
+  ratio, so its height almost never lands on the grid, and every block
+  after it drifts. Include it on the wrapper (usually the `<figure>`) and
+  set `--media-ratio` (height / width) on the wrapper in the markup. Each
+  direct `img` / `video` child gets a height of its width × the ratio,
+  rounded up to `$grid-base`; `object-fit` (`contain` by default, or
+  `cover`) fills the extra 0–7px. Without `--media-ratio`, the media keeps
+  its natural height. `$max-width` caps the width (a phone screenshot) and
+  the height follows it.
+  The wrapper becomes an inline-size container, which has two side
+  effects: it fills its parent's width (a container can't take its width
+  from its content, so a shrink-to-fit wrapper would collapse), and it
+  can't also be a subgrid (containment switches subgrid off). Give a
+  figure that needs subgrid and holds no media `container-type: normal`.
+  No change to emitted CSS until you include it.
+
 ### Changed
 
 - **Body line-height is on the grid.** `base` set `body { line-height:

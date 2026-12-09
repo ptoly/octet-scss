@@ -98,6 +98,13 @@ Your entry file is a list of `@use` lines, in this order:
   - A box with a fixed height (a control at the shared height) needs neither:
     `box-sizing: border-box` already includes the border.
   - A `grid-border` compile warning is a bug. Fix it; don't silence it.
+- **Images and video stay on the grid.** An image's height comes from its
+  aspect ratio, so it almost never lands on `$grid-base`. Include
+  `@include grid-media` on the wrapper (usually the `<figure>`), and set
+  `style="--media-ratio: <height> / <width>"` on the wrapper in the markup,
+  using the image's real pixel size. A wrapper with `grid-media` can't also
+  be a subgrid: give a figure that needs subgrid and holds no media
+  `container-type: normal`.
 - **Don't** create a second spacing file, or a new layer of spacing mixins or
   variables. Extend `_theme-spacing.scss`.
 
@@ -269,7 +276,7 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
 1. Check `abstracts` first. It likely has it: `gridx`, `rem`,
    `scaled-spacing`, `fluid-gutter`, `fluid-font-size`, `from` / `until`,
    `hover-only`, `elevation`, `transition`, `focus-visible`, `sr-only`,
-   `grid-border`, `baseline-overlay`,
+   `grid-border`, `grid-media`, `baseline-overlay`,
    `$radius-*`, `$z-*`, `$duration-*`. Full list in the
    [README](../../README.md#mixins--functions).
 2. Add a new token or mixin only when the same value repeats across several
@@ -288,6 +295,7 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
 - [ ] No smaller text nested in a line of text; size set on the block with a class
 - [ ] Small components have a fixed `block-size` on the grid; inline ones use `vertical-align: top`
 - [ ] Borders on content-height boxes use `grid-border`, or an inset outline on boxes that can't take focus; no `grid-border` warnings
+- [ ] Images and video sit in a `grid-media` wrapper with `--media-ratio` set
 - [ ] Hover inside `hover-only`
 - [ ] No raw `@media` width queries; `from()` / `until()` with `$breakpoints`
 - [ ] BEM names; state on attributes; no ID selectors

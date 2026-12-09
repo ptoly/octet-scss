@@ -5,8 +5,9 @@
 @use "../variables" as vars;
 
 // =============================================================================
-//  Baseline helpers: keep borders on the grid, and see the grid while you work.
-//  Both emit nothing until you include them.
+//  Baseline helpers: keep borders and media on the grid, and see the grid while
+//  you work.
+//  All three emit nothing until you include them.
 //  See docs/humans/recipes/grid-borders.md.
 // =============================================================================
 
@@ -99,6 +100,55 @@ $_grid-border-sides: (
       }
     } @else {
       padding-#{$edge}: calc(#{$pad} - #{$width});
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+//  grid-media: images and video that end on the grid
+//  ---------------------------------------------------------------------------
+//  An image is as tall as its width times its aspect ratio, so its height
+//  almost never lands on $grid-base, and every block after it drifts. Include
+//  this on the media's wrapper (usually the <figure>). The wrapper becomes an
+//  inline-size container, and each direct img / video child (or picture > img)
+//  gets a height of its width × --media-ratio, rounded UP to $step.
+//  object-fit fills the extra 0–7px: contain (default) leaves a sliver of
+//  background, cover crops it.
+//
+//  Set the ratio, height / width, on the wrapper in the markup:
+//    <figure style="--media-ratio: 837 / 1435"><img …></figure>
+//  Without --media-ratio the media keeps its natural height (off the grid).
+//
+//    $fit        contain | cover
+//    $max-width  cap the media's width (a phone screenshot, say); the height
+//                follows the capped width.
+//
+//  e.g. figure { @include grid-media; }
+//       figure.phone { @include grid-media($max-width: 412px); }
+//
+//  Containment has side effects. The wrapper can't also be a subgrid (the
+//  container's layout containment switches subgrid off), and it fills its
+//  parent's width. If a shared rule includes this on every figure, set
+//  `container-type: normal` on figures that need subgrid and hold no media.
+// -----------------------------------------------------------------------------
+@mixin grid-media($fit: contain, $max-width: null, $step: vars.$grid-base) {
+  // A size container can't take its width from its content, so a wrapper
+  // that would shrink to fit (a flex item, say) collapses. Fill the parent.
+  container-type: inline-size;
+  inline-size: 100%;
+
+  > img,
+  > video,
+  > picture > img {
+    display: block;
+    width: 100%;
+    object-fit: $fit;
+
+    @if $max-width == null {
+      height: round(up, 100cqi * var(--media-ratio), $step);
+    } @else {
+      max-width: $max-width;
+      height: round(up, min(100cqi, $max-width) * var(--media-ratio), $step);
     }
   }
 }

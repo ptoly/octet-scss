@@ -2,7 +2,7 @@
 
 # Octet-SCSS
 
-**An 8-point vertical-grid SCSS framework.** Spacing, header typography, and layout all step vertically on an 8-point rhythm (by default — the rhythm is configurable).
+**An SCSS framework for 8-point vertical rhythm.** Spacing, header typography, and layout all step on the same 8px grid (by default — the base is configurable).
 
 I built this because I kept rebuilding it. Every project opened the same way — set the grid, size the type, wire the spacing, fix the reset — so I stopped starting over. Octet-SCSS is the foundation I've carried site to site for years, tightened a little each time. Sharing it was always the plan. It just took me a while to clean it up enough to admit I wrote it.
 
@@ -254,6 +254,7 @@ The values are Sass maps in abstracts (`$primary`, `$secondary`, `$tertiary`, `$
 | `display-grid`                                               | `display: grid` + a scaled gap                               |
 | `max-width`                                                  | Centered container capped at `$layout-max-width`             |
 | `grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null)` | Border on `top` / `bottom` / `block` / `left` / `right` / `inline` / `all`, with `$width` taken back out of the same sides' padding so the box stays on the grid. Pass the box's unbordered padding as `$padding` (shorthand); a side with none warns at compile time. See [Keeping borders on the grid](docs/humans/recipes/grid-borders.md) |
+| `grid-media($fit: contain, $max-width: null, $step: $grid-base)` | Include on an image or video wrapper (usually `<figure>`). Sets each direct `img` / `video` child's height to its width × `--media-ratio`, rounded up to the grid, so blocks after it stay on the grid. Set `--media-ratio` (height / width) on the wrapper in the markup: `style="--media-ratio: 837 / 1435"`; without it the media keeps its natural height. The wrapper becomes an inline-size container: it fills its parent's width and can't also be a subgrid |
 | `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")` | Development aid: a line every `$step` over the page while `<html>` has `.show-grid`. Include once, in a dev stylesheet |
 | `elevation($elevation)`                                      | Layered box-shadow, nine graduated levels                    |
 | `transition($properties: all, $duration: $duration-base, $easing: $ease-standard)` | Token-based transition (turned off under reduced-motion by the reset in `base`)|

@@ -1,12 +1,13 @@
 {
   "name": "octet-scss",
-  "version": "0.6.2",
-  "description": "8pt-grid SCSS framework: responsive type and layout mixins, single-file layout spacing, a modern reset, and a CSS custom-property color system.",
+  "version": "0.7.0",
+  "description": "SCSS framework for 8-point vertical rhythm: responsive type and layout mixins, single-file layout spacing, a modern reset, and a CSS custom-property color system.",
   "keywords": [
     "scss",
     "sass",
     "css-framework",
     "8pt-grid",
+    "vertical-rhythm",
     "design-tokens",
     "responsive-typography"
   ],
