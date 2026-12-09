@@ -13,12 +13,6 @@
 //      (tight for display h1–h4 + hero, text-like for h5–h6), on-grid always.
 // =============================================================================
 
-// Framework token (moved from abstracts/_variables.scss): body line-height [30px @ 18px].
-$body-line-height: 1.66667; // [30px]
-
-// ---- Base text --------------------------------------------------------------
-// body font-family / line-height live in base/_document.scss.
-
 // Flow spacing — bottom margin on stacked text blocks.
 p:not(:last-child), blockquote, .rtf p, .bullet-list {
   @include scaled-spacing(margin-bottom, 3, 32px);

@@ -11,7 +11,8 @@ html, body { min-height: 100%; }
 body { margin: 0; min-height: 100%; }   // min-height beats 100vh on mobile
 
 body {
-  line-height: 1.6667;
+  line-height: $body-line-ratio;
+  line-height: round(up, $body-line-ratio * 1em, $grid-base);
   font-family: $font-family-sans;
 }
 

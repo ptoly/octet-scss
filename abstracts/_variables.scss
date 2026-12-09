@@ -34,6 +34,8 @@ $font-family-serif:  gelica, sans-serif !default;
 //  browser default unless you also set `html { font-size }`.
 $rem-base: 16px !default;
 
+$body-line-ratio: 1.5 !default;
+
 @function rem($px) {
   @return math.div($px, $rem-base) * 1rem;
 }
