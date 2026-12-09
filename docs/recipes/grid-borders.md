@@ -182,3 +182,5 @@ Octet's reset sets `box-sizing: border-box`, so a box with a fixed `height` alre
 ## Status
 
 Tested with Octet 0.5.1 in Chrome: plain borders, `grid-border` and the inset outline measured as in the table above, the focus-ring collision on a focused `<button>`, and the overlay toggled by `?grid`. The mixins' compile-time warnings and errors were checked with Dart Sass 1.108.
+
+The development-only loader in step 2 was tested with Octet 0.6.1 and Vite 8.3.5: `?grid` showed the overlay in development. The production-build check in step 3 hasn't been run against a real build yet.
