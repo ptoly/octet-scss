@@ -10,6 +10,15 @@ exact version if that matters to you.
 
 ### Docs
 
+- New `docs/vertical-rhythm.md`: the two-part rule. Boxes that stack stay
+  on `$grid-base`; half-steps are for the inside of fixed-height components
+  and horizontal values. Strict 8s made small components like badges look
+  swollen, and a global 4px base loosened the whole page.
+- `CONVENTIONS.md` gets the same rule in checklist form (under section 5),
+  with three done-checklist items, so an AI assistant applies it from the
+  start. It also covers two traps the borders recipe didn't: smaller text
+  nested in a line, and a small box sitting on a text baseline. Both make a
+  line taller than its line-height.
 - `docs/recipes/grid-borders.md` now starts with a "Find the boxes"
   step: a search for the border declarations that add height, and which
   matches to skip or convert. The recipe said how to fix a box and how to

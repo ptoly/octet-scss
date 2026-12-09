@@ -10,7 +10,7 @@ I built this because I kept rebuilding it. Every project opened the same way —
 
 Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet-SCSS keeps that unit end to end, so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
 
-The grid is the other half. One 8px base (halved to 4px if you want finer refinement) drives spacing and type together — so vertical rhythm lines up across blocks instead of by accident. Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up.
+The grid is the other half. One 8px base (halved to 4px if you want finer refinement) drives spacing and type together — so vertical rhythm lines up across blocks instead of by accident. Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up. How the 8 and the 4 work together: [Vertical rhythm: the two-part rule](docs/vertical-rhythm.md).
 
 *One tradeoff, handled: px honors browser zoom — which satisfies WCAG 1.4.4, Resize Text — but not a user's default font-size preference. So body copy is the deliberate exception: reading text (p, lists, captions) is sized with `rem()` — still authored in px — so it honors that preference too. UI chrome and display type stay in px.*
 

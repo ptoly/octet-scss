@@ -190,6 +190,35 @@ select,
 - Headlines and display type: `fluid-font-size()`. Body copy: fixed `rem()`,
   not fluid.
 
+### Vertical rhythm: the two-part rule
+
+The outside of anything that stacks stays on `$grid-base`. Half-steps are
+allowed only inside a box whose height is fixed on the grid. The reasoning:
+[`docs/vertical-rhythm.md`](docs/vertical-rhythm.md).
+
+- **Text in the flow** (p, li, captions, labels outside a fixed-height
+  control): line-height is a multiple of `$grid-base`, such as 16px on 24px
+  or 14px on 24px. Headlines: `fluid-font-size()` with `$line-height`, which
+  snaps to the grid.
+- **Small components** (badge, chip, tag, button, input, avatar, icon
+  button): a fixed `block-size: gridx($n)`, set where section 4 says layout
+  goes. Center the content with `display: flex; align-items: center` (or
+  `inline-flex`). Inside, half-steps (`gridx(0.5)`, `gridx(1.5)`) are allowed
+  for `padding-inline` and `gap`.
+- **Content-height boxes** (card, row, panel, list item, accordion item):
+  no half-steps in vertical spacing or line-heights inside them. If a design
+  calls for one, ask the person you're working with.
+- **Horizontal values** (`padding-inline`, inline `gap`) never move the
+  baseline. Half-steps are allowed in any component.
+- **Never nest smaller text inside a line of text** (`<p>… <small>…</small></p>`,
+  or a span with a smaller `font-size`). It makes the line taller than its
+  line-height. Put the size on the block element with a class.
+- **A small box inside a line of text** (a badge, an icon) gets
+  `vertical-align: top` and a `block-size` no taller than the line's
+  line-height.
+- **One badge, one button.** Before writing a second style for a small
+  labeled box, look for the existing component and add a modifier.
+
 ## 6. Color
 
 - Components use semantic custom properties only: `var(--text-primary)`,
@@ -251,6 +280,9 @@ select,
 - [ ] Shared sizing and alignment in `_theme-layout.scss`; like controls share one height
 - [ ] No raw color values in components
 - [ ] Vertical sizes from `gridx()` / `scaled-spacing()`
+- [ ] Every stacked box is a multiple of `$grid-base` tall; half-steps only inside fixed-height components or in horizontal values
+- [ ] No smaller text nested in a line of text; size set on the block with a class
+- [ ] Small components have a fixed `block-size` on the grid; inline ones use `vertical-align: top`
 - [ ] Borders on content-height boxes use `grid-border`, or an inset outline on boxes that can't take focus; no `grid-border` warnings
 - [ ] Hover inside `hover-only`
 - [ ] No raw `@media` width queries; `from()` / `until()` with `$breakpoints`
