@@ -6,7 +6,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
-## Unreleased
+## 0.7.0 — 2026-12-09
+
+Body text on the grid, docs split by who reads them, and the two-part
+rule for when 4px half-steps are fine.
+
+### Changed
+
+- **Body line-height is on the grid.** `base` set `body { line-height:
+  1.6667 }`, which is 26.67px at the 16px default, so every line of body
+  copy drifted off the 8px baseline, and every block after a paragraph
+  landed between lines. The line-height is now `$body-line-ratio` (1.5),
+  rounded up to the next multiple of `$grid-base` with CSS `round()`: 24px
+  at 16px. Browsers without `round()` get the plain ratio from a fallback
+  declaration. Emitted CSS changes: body text sets tighter, and the `body`
+  rule now has two `line-height` declarations:
+  `line-height: 1.5; line-height: round(up, 1.5em, 8px);`.
+- **New token: `$body-line-ratio`** (`!default`, 1.5). Set it at import
+  with `@use "octet-scss/abstracts" with ($body-line-ratio: …)`. Whatever
+  you set, the result is rounded up to the grid. It's in the README's token
+  table and Theming example.
 
 ### Docs
 
@@ -54,7 +73,16 @@ exact version if that matters to you.
   says "Follow node_modules/octet-scss/CONVENTIONS.md" still works. Point
   it at the new path when you can.
 
-No change to emitted CSS.
+The docs changes make no change to emitted CSS.
+
+### Upgrading
+
+- Check pages with long runs of body copy: lines are closer together.
+  The old 26.67px can't be kept, because it was off the grid. For looser
+  text, set `$body-line-ratio` higher; any value above 1.5, up to 2,
+  gives 32px at 16px.
+- Point your assistant at `node_modules/octet-scss/docs/ai/conventions.md`.
+  The old `CONVENTIONS.md` path still works, as a pointer.
 
 ## 0.6.2 — 2026-12-09
 

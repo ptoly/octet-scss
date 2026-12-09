@@ -6,13 +6,27 @@
 
 I built this because I kept rebuilding it. Every project opened the same way — set the grid, size the type, wire the spacing, fix the reset — so I stopped starting over. Octet-SCSS is the foundation I've carried site to site for years, tightened a little each time. Sharing it was always the plan. It just took me a while to clean it up enough to admit I wrote it.
 
-## Why: pixels and an 8-point grid
+## What a vertical rhythm buys you
 
-Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet-SCSS keeps that unit end to end, so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
+- **Pages that feel designed, not assembled.** Every block lands on the same rhythm, so the eye finds the next line without hunting. Long pages read easier, and the hierarchy is easier to follow.
+- **Fewer decisions.** 8, 16, 24, 32. A short list of choices instead of an endless one, so time goes to the problem, not the nudging.
+- **The number in Figma is the number in code.** Pixels for layout and UI, and body copy written in px too, converted to rem for the reader. An 8 in the design file is an 8 in the stylesheet, and every value is a token.
+- **Small things that look right.** Eight on the outside, four on the inside: badges and buttons get finer steps without knocking the page off the grid. See [the two-part rule](docs/humans/vertical-rhythm.md).
+- **Borders that don't drift.** A 1px border usually pushes everything below it off the grid. `grid-border` takes it back out of the padding, and `?grid` shows you the result.
+- **An AI assistant that keeps the rhythm.** A person holds the rhythm in their head. An AI tool doesn't. Octet writes it down as [rules an agent follows to the letter](docs/ai/conventions.md), and one line in your `CLAUDE.md` or `AGENTS.md` points to them. On a real app, those rules found 21 borders knocking the layout off the grid.
+- **Readers stay in control.** Body copy honors the reader's font-size setting, and its line-height snaps back onto the grid as the text grows.
 
-The grid is the other half. One 8px base (halved to 4px if you want finer refinement) drives spacing and type together — so vertical rhythm lines up across blocks instead of by accident. Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up. How the 8 and the 4 work together: [Vertical rhythm: the two-part rule](docs/humans/vertical-rhythm.md).
+Octet won't design your page. It keeps the page you designed.
 
-*One tradeoff, handled: px honors browser zoom — which satisfies WCAG 1.4.4, Resize Text — but not a user's default font-size preference. So body copy is the deliberate exception: reading text (p, lists, captions) is sized with `rem()` — still authored in px — so it honors that preference too. UI chrome and display type stay in px.*
+## Why: pixels and an 8-point grid?
+
+Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet-SCSS keeps that unit for layout, spacing, UI and headlines (see the exception below), so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
+
+Pixels make the numbers match. The 8-point grid makes them agree. One 8px base drives spacing and type together, so vertical rhythm lines up across blocks instead of by accident. Small components get a 4px half-step inside, without knocking the page off the grid: [Vertical rhythm: the two-part rule](docs/humans/vertical-rhythm.md). Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up.
+
+**The Exception**
+
+Reading text is the one exception. Pixels honor browser zoom, which satisfies WCAG 1.4.4, Resize Text. They don't honor a reader's default font-size setting, and people who need bigger text often change that instead. So body copy (p, lists, captions) is sized with `rem()`. You still write it in px: `rem(16px)`. Octet converts it, so the handoff number stays the same and the reader's setting still wins. Its line-height snaps back onto the grid as the text grows.
 
 ## Features
 
@@ -208,6 +222,7 @@ The docs are split by who reads them:
 | ------------------------------------------ | ------------------------------------------------------------ |
 | `$grid-base`                               | `8px !default` — the rhythm unit; `gridx($n)` returns `$n × 8px` |
 | `$rem-base`                                | `16px !default` — the document root font-size `rem()` divides by (leave at the browser default unless you set `html { font-size }`) |
+| `$body-line-ratio`                         | `1.5 !default` — body line-height as a ratio. `base` rounds it **up** to the next multiple of `$grid-base` with CSS `round()`, so body copy stays on the grid: 24px at 16px. Browsers without `round()` get the plain ratio |
 | `$font-family-sans` / `$font-family-serif` | `omnes-pro, sans-serif` / `gelica, sans-serif` `!default` — the author's web fonts, not system stacks; set your own at import |
 | `$radius-sm` / `-md` / `-lg` / `-xl`       | `2` / `4` / `8` / `16px`                                     |
 | `$breakpoints`                             | `360 540 720 900 1280 1366 1441px` — see note below          |
@@ -296,12 +311,13 @@ The override model is **CSS custom properties**. Import the framework, then set 
 :root { --brand: /* your brand */; --surface-page: /* your bg */; }
 ```
 
-Most SCSS tokens (`$radius-*`, motion, z-index) are **compile-time and fixed**. Four are `!default` and configurable at import, since projects routinely re-base them:
+Most SCSS tokens (`$radius-*`, motion, z-index) are **compile-time and fixed**. These are `!default` and configurable at import, since projects routinely re-base them (so are the font stacks; see the table above):
 
 ```scss
 @use "octet-scss/abstracts" as * with (
   $grid-base: 4px,          // default 8px — the 8pt rhythm unit
   $rem-base: 18px,          // default 16px — the root size rem() divides by
+  $body-line-ratio: 1.75,   // default 1.5 — rounded up to the grid: 32px at 18px
   $breakpoints: (400px, 800px, 1200px),  // ascending px list
   $layout-max-width: 1440px // default 1640px
 );
