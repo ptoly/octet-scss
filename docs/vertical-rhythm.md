@@ -28,9 +28,11 @@ Side-to-side spacing never moves the baseline, so half-steps are fine in any com
 
 ## Where it breaks: boxes sized by their content
 
-A card or an accordion row has no fixed height. It's as tall as what's inside it, so every line-height and gap inside it adds up to its height. Inside these boxes, Rule 1 applies all the way down.
+A card or an accordion row has no fixed height. It's as tall as what's inside it, so every line-height and gap inside it adds up to its height.
 
-One 28px line in a card puts the card 4px off. Two of them land back on the grid, until the text wraps to three.
+Line-heights inside these boxes stay on the grid. One 28px line in a card puts the card 4px off. Two of them land back on, until the text wraps to three.
+
+Half-steps still work in pairs. An accordion row with 12px of padding top and bottom centers a 24px title in a 48px row. The text sits 4px off the overlay's lines, but 12 + 12 = 24, so the row lands on the grid however many lines the title wraps to. A single 12px, with nothing to pair it, doesn't.
 
 ## Three traps
 
