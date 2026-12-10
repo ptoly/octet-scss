@@ -29,9 +29,16 @@ rule for when 4px half-steps are fine.
   can't also be a subgrid (containment switches subgrid off). Give a
   figure that needs subgrid and holds no media `container-type: normal`.
   No change to emitted CSS until you include it.
+- **`baseline-overlay` draws bands:** `$style: bands` fills alternating
+  `$step`-tall bands instead of thin lines. A block on the grid starts and
+  ends on a band edge, which is much easier to see than a 1px line,
+  especially on text. `$style: lines` stays the default.
 
 ### Changed
 
+- **`baseline-overlay` is green by default**, not pink: easier on the eye
+  over most designs. Bands get a lighter tint, since they cover half the
+  page. Pass `$color` to choose your own. Development only.
 - **Body line-height is on the grid.** `base` set `body { line-height:
   1.6667 }`, which is 26.67px at the 16px default, so every line of body
   copy drifted off the 8px baseline, and every block after a paragraph
@@ -87,6 +94,11 @@ rule for when 4px half-steps are fine.
   `grid-border`'s compile warning and the header comment in
   `abstracts/layout/_baseline.scss` now give the recipe's new path,
   `docs/humans/recipes/grid-borders.md`.
+- Tap targets in `docs/ai/conventions.md` now reach 48px, not 44px. 44px
+  is the minimum (Apple's 44pt, WCAG 2.5.5), but it isn't a multiple of 8:
+  a stack of 44px links put every other one 4px off the grid, and the
+  rule was the source of it. 48px clears the minimum and lands on the
+  grid: a 24px line plus `padding-block: gridx(1.5)`.
 - `CONVENTIONS.md` stays at the root as a one-line pointer to
   `docs/ai/conventions.md`, so a project whose `CLAUDE.md` or `AGENTS.md`
   says "Follow node_modules/octet-scss/CONVENTIONS.md" still works. Point

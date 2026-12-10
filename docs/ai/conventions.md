@@ -68,9 +68,12 @@ Your entry file is a list of `@use` lines, in this order:
   changes nothing about its spacing. If the component already has a rule in
   `_theme-spacing.scss` (a shared inline inset, say), put its block padding
   in the same rule so all four sides read together.
-- **Tap targets are a separate job.** A link or control smaller than 44px
-  gets its own small, fixed padding to reach 44px, with the arithmetic in a
-  comment. That padding isn't whitespace and doesn't scale. The container's
+- **Tap targets are a separate job.** A link or control shorter than 48px
+  gets its own small, fixed padding to reach 48px, with the arithmetic in a
+  comment. 48px clears the 44px minimum (Apple's 44pt, WCAG 2.5.5) and lands
+  on the grid; 44px doesn't, and a stack of 44px links puts every other one
+  4px off. With a 24px line, that's `padding-block: gridx(1.5)`: 12 + 24 + 12
+  = 48px. That padding isn't whitespace and doesn't scale. The container's
   responsive padding is whitespace and isn't clickable.
 - The space **after** a container is rhythm: `margin-bottom` on the container,
   like any other stacked block. Never `padding-bottom` or a child's
@@ -130,10 +133,10 @@ Your entry file is a list of `@use` lines, in this order:
   @include scaled-spacing(margin-bottom, 3, 32px);
 }
 
-// _site-header.scss: yes (a 39px logo link needs 5px more to reach 44px:
-// 3 + 39 + 3 = 45px)
+// _site-header.scss: yes (a 40px logo link needs 8px more to reach 48px:
+// 4 + 40 + 4 = 48px)
 .site-header__brand {
-  padding-block: 3px;
+  padding-block: gridx(0.5);
 }
 
 // _site-header.scss: no, the child is making the container's inset
@@ -287,7 +290,7 @@ allowed only inside a box whose height is fixed on the grid. The reasoning:
 - [ ] No spacing outside `_theme-spacing.scss` except one-component padding
 - [ ] No `gap` on vertical stacks; stacked items use `margin-bottom`
 - [ ] No `padding-top` or `margin-top` for space between blocks, except the hero's `padding-top`
-- [ ] A container owns its padding on all four sides, responsively; children only add padding to reach a 44px target
+- [ ] A container owns its padding on all four sides, responsively; children only add padding to reach a 48px target
 - [ ] Shared sizing and alignment in `_theme-layout.scss`; like controls share one height
 - [ ] No raw color values in components
 - [ ] Vertical sizes from `gridx()` / `scaled-spacing()`

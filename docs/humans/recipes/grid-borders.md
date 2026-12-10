@@ -140,10 +140,11 @@ That draws a line every 8px. The options:
 @include baseline-overlay;                          // a line every $grid-base (8px)
 @include baseline-overlay(24px);                    // every 24px, one line of body copy
 @include baseline-overlay($offset: 4px);            // lines moved down 4px
-@include baseline-overlay($color: rgb(0 160 255 / 0.5));  // blue, for a pink design
+@include baseline-overlay($style: bands);           // alternating 8px bands, easier to read
+@include baseline-overlay($color: rgb(0 160 255 / 0.5));  // blue, for a green design
 ```
 
-The full signature is `baseline-overlay($step: $grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid")`. Lines sit at multiples of `$step` from the top of the page, and `$offset` moves them all down. Use it when your content starts below something that isn't on the grid. `$class` changes the class that turns it on.
+The full signature is `baseline-overlay($step: $grid-base, $color: null, $offset: 0px, $class: "show-grid", $style: lines)`. Lines sit at multiples of `$step` from the top of the page, and `$offset` moves them all down. With `$style: bands`, the page gets alternating bands `$step` tall instead: a block that's on the grid starts and ends on a band edge, which is easier to see than a thin line. The color defaults to green, lighter for bands. Use it when your content starts below something that isn't on the grid. `$class` changes the class that turns it on.
 
 If your project configures Octet with `@use "octet-scss/abstracts" with (…)`, use your own config file here instead, so `$grid-base` matches.
 

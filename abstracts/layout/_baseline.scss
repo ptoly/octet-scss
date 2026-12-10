@@ -156,19 +156,32 @@ $_grid-border-sides: (
 // -----------------------------------------------------------------------------
 //  baseline-overlay: a development aid that draws the baseline grid
 //  ---------------------------------------------------------------------------
-//  A horizontal line every $step, over the whole page, shown only while
+//  A horizontal line every $step (or, with $style: bands, alternating bands
+//  $step tall), over the whole page, shown only while
 //  <html> has the class (default `.show-grid`). Include it once, at the root
 //  of a development stylesheet; it emits nothing until you do.
 //
 //    @include baseline-overlay;               // every $grid-base (8px)
 //    @include baseline-overlay(24px);         // every body line, say
+//    @include baseline-overlay($style: bands); // alternating 8px bands
 //
 //  Lines sit on multiples of $step from the top of the page, so a box whose
 //  top is on the grid has its edge on a line. $offset shifts them down.
 //  Keep it in a stylesheet only development loads; the recipe shows how to
 //  load it, and add the class, when the URL has ?grid.
 // -----------------------------------------------------------------------------
-@mixin baseline-overlay($step: vars.$grid-base, $color: rgb(255 0 128 / 0.4), $offset: 0px, $class: "show-grid") {
+@mixin baseline-overlay($step: vars.$grid-base, $color: null, $offset: 0px, $class: "show-grid", $style: lines) {
+  @if $style != lines and $style != bands {
+    @error "baseline-overlay: $style is lines or bands (got #{meta.inspect($style)}).";
+  }
+  // Green by default: easy to see on most designs without shouting. Bands
+  // cover a lot more of the page, so they get a much lighter tint.
+  @if $color == null and $style == bands {
+    $color: rgb(0 170 110 / 0.12);
+  } @else if $color == null {
+    $color: rgb(0 170 110 / 0.45);
+  }
+
   html.#{$class} {
     position: relative;   // the overlay covers the whole document, not just the viewport
   }
@@ -179,8 +192,16 @@ $_grid-border-sides: (
     inset: 0;
     z-index: 2147483647;   // above everything, nav and modals included: it's a dev aid
     pointer-events: none;
-    background-image: linear-gradient(to bottom, $color 1px, transparent 1px);
     background-position: 0 $offset;
-    background-size: 100% $step;
+
+    @if $style == bands {
+      // Alternating $step-tall bands: each band is one step, so a block
+      // that's on the grid starts and ends on a band edge.
+      background-image: linear-gradient(to bottom, $color 50%, transparent 50%);
+      background-size: 100% ($step * 2);
+    } @else {
+      background-image: linear-gradient(to bottom, $color 1px, transparent 1px);
+      background-size: 100% $step;
+    }
   }
 }
