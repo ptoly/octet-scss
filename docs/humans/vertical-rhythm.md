@@ -10,7 +10,7 @@ So Octet uses two rules: one for the outside of a thing, one for the inside. Thi
 
 Anything that stacks has an outside height that's a multiple of `$grid-base`. A block's top is the sum of every height above it, so one height that's off by a few pixels moves everything after it, and the eye feels it before it can say why.
 
-Five kinds of thing add height, and each has its tool: `gridx()` and `scaled-spacing()` for the space between blocks, line-heights on the grid for text (body copy is 16px on 24), `grid-border` for borders ([why borders need it](recipes/grid-borders.md)), a fixed `block-size` for small components (a badge is 24px, a button 40px), and `grid-media` for images and video. An image is as tall as its aspect ratio makes it, so `grid-media` rounds its height up to the grid; you give it the ratio. The [conventions](../ai/conventions.md#vertical-rhythm-the-two-part-rule) list which to use where.
+Five kinds of thing add height, and each has its tool: `gridx()` and `scaled-spacing()` for the space between blocks, line-heights on the grid for text (body copy is 16px on 24), `grid-border` for borders ([why borders need it](recipes/grid-borders.md)), a fixed `block-size` for small components (a badge is 24px, a button 48px), and `grid-media` for images and video. An image is as tall as its aspect ratio makes it, so `grid-media` rounds its height up to the grid; you give it the ratio ([how](recipes/grid-media.md)). The [conventions](../ai/conventions.md#vertical-rhythm-the-two-part-rule) list which to use where.
 
 ## Rule 2: inside a fixed height, use 4s
 
@@ -42,6 +42,6 @@ The fix for each trap is in [the conventions](../ai/conventions.md#vertical-rhyt
 
 ## Check it
 
-Open the page with `?grid` (see [the overlay](recipes/grid-borders.md#checking-it-the-baseline-overlay)). In DevTools, a box that follows the rules has a height that's a multiple of `$grid-base`, and its top sits on a line.
+Open the page with `?grid` (see [See the grid](recipes/grid-overlay.md)). In DevTools, a box that follows the rules has a height that's a multiple of `$grid-base`, and its top sits on a line.
 
 Eight on the outside, four on the inside. The page never knows.

@@ -1,10 +1,10 @@
 <img src="assets/octeteIcon.svg" alt="octet-scss" width="120">
 
-# Octet-SCSS
+# Octet
 
 **An SCSS framework for 8-point vertical rhythm.** Spacing, header typography, and layout all step on the same 8px grid (by default — the base is configurable).
 
-I built this because I kept rebuilding it. Every project opened the same way — set the grid, size the type, wire the spacing, fix the reset — so I stopped starting over. Octet-SCSS is the foundation I've carried site to site for years, tightened a little each time. Sharing it was always the plan. It just took me a while to clean it up enough to admit I wrote it.
+I built this because I kept rebuilding it. Every project opened the same way — set the grid, size the type, wire the spacing, fix the reset — so I stopped starting over. Octet is the foundation I've carried site to site for years, tightened a little each time. Sharing it was always the plan. It just took me a while to clean it up enough to admit I wrote it.
 
 ## What a vertical rhythm buys you
 
@@ -20,7 +20,7 @@ Octet won't design your page. It keeps the page you designed.
 
 ## Why: pixels and an 8-point grid?
 
-Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet-SCSS keeps that unit for layout, spacing, UI and headlines (see the exception below), so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
+Designers think in pixels. Figma speaks pixels, Dev Mode says 24px, every handoff tool measures in pixels. Octet keeps that unit for layout, spacing, UI and headlines (see the exception below), so the number in the design file is the number in the code — no translation layer, no drift between what was drawn and what shipped. The math stays readable too: `gridx(4)` is 32px, not a decoded ratio.
 
 Pixels make the numbers match. The 8-point grid makes them agree. One 8px base drives spacing and type together, so vertical rhythm lines up across blocks instead of by accident. Small components get a 4px half-step inside, without knocking the page off the grid: [Vertical rhythm: the two-part rule](docs/humans/vertical-rhythm.md). Consistent spacing, a readable measure, type that scales: the defaults you'd set up anyway, already set up.
 
@@ -201,6 +201,8 @@ Already pointing at `node_modules/octet-scss/CONVENTIONS.md`? That file is now a
 Step-by-step recipes live in [`docs/humans/recipes/`](docs/humans/recipes/):
 
 - [Keeping borders on the grid](docs/humans/recipes/grid-borders.md): `grid-border` takes a border's width back out of the padding, an inset outline does the same for boxes that can't take focus, and `baseline-overlay` shows the grid so you can check.
+- [See the grid](docs/humans/recipes/grid-overlay.md): add `?grid` to any page in development to draw the 8px baseline over it, without the overlay ever reaching production.
+- [Keeping images on the grid](docs/humans/recipes/grid-media.md): give each image its ratio, and `grid-media` rounds its height up to the grid so the caption after it lands on a line.
 - [Radix Primitives](docs/humans/recipes/radix.md): Radix handles keyboard and focus behavior, and Octet does all the styling.
 - [Storybook](docs/humans/recipes/storybook.md): the preview loads your app's stylesheet, so stories render on Octet's reset, tokens and type, with Storybook's grid overlay set to the 8px baseline.
 - [Tailwind v4](docs/humans/recipes/tailwind.md): Octet owns the page, Tailwind styles the inside of components, and both read the same tokens.
@@ -254,8 +256,8 @@ The values are Sass maps in abstracts (`$primary`, `$secondary`, `$tertiary`, `$
 | `display-grid`                                               | `display: grid` + a scaled gap                               |
 | `max-width`                                                  | Centered container capped at `$layout-max-width`             |
 | `grid-border($sides, $width: 1px, $style: solid, $color: currentColor, $padding: null)` | Border on `top` / `bottom` / `block` / `left` / `right` / `inline` / `all`, with `$width` taken back out of the same sides' padding so the box stays on the grid. Pass the box's unbordered padding as `$padding` (shorthand); a side with none warns at compile time. See [Keeping borders on the grid](docs/humans/recipes/grid-borders.md) |
-| `grid-media($fit: contain, $max-width: null, $step: $grid-base)` | Include on an image or video wrapper (usually `<figure>`). Sets each direct `img` / `video` child's height to its width × `--media-ratio`, rounded up to the grid, so blocks after it stay on the grid. Set `--media-ratio` (height / width) on the wrapper in the markup: `style="--media-ratio: 837 / 1435"`; without it the media keeps its natural height. The wrapper becomes an inline-size container: it fills its parent's width and can't also be a subgrid |
-| `baseline-overlay($step: $grid-base, $color: null, $offset: 0px, $class: "show-grid", $style: lines)` | Development aid: a line every `$step` over the page while `<html>` has `.show-grid`, or alternating `$step`-tall bands with `$style: bands`. Green by default, lighter for bands. Include once, in a dev stylesheet |
+| `grid-media($fit: contain, $max-width: null, $step: $grid-base)` | Include on an image or video wrapper (usually `<figure>`). Sets each direct `img` / `video` child's height to its width × `--media-ratio`, rounded up to the grid, so blocks after it stay on the grid. Set `--media-ratio` (height / width) on the wrapper in the markup: `style="--media-ratio: 837 / 1435"`; without it the media keeps its natural height. The wrapper becomes an inline-size container: it fills its parent's width and can't also be a subgrid See [Keeping images on the grid](docs/humans/recipes/grid-media.md) |
+| `baseline-overlay($step: $grid-base, $color: null, $offset: 0px, $class: "show-grid", $style: lines)` | Development aid: a line every `$step` over the page while `<html>` has `.show-grid`, or alternating `$step`-tall bands with `$style: bands`. Green by default, lighter for bands. Include once, in a dev stylesheet. See [See the grid](docs/humans/recipes/grid-overlay.md) |
 | `elevation($elevation)`                                      | Layered box-shadow, nine graduated levels                    |
 | `transition($properties: all, $duration: $duration-base, $easing: $ease-standard)` | Token-based transition (turned off under reduced-motion by the reset in `base`)|
 | `focus-visible($color: var(--focus-ring), $width: 2px, $offset: 2px)` | Custom focus ring                                            |

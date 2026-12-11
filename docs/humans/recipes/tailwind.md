@@ -476,7 +476,7 @@ To check a production build, run `npm run build`. You should see `built in` foll
 1. **Octet owns the space between blocks.** Use Octet's spacing, not `mt-*` or `mb-*` utilities. Octet's [rule is margin-bottom only](../../ai/conventions.md#3-spacing), and utilities would break it.
 2. **Tailwind owns the inside of components.** Padding, gap, grid, flex, color, radius.
 3. **Use semantic colors.** Reach for `bg-surface-card` and `text-text-secondary` before the raw ramps like `bg-primary-500`.
-4. **Check the 44px floor.** Tailwind doesn't enforce touch target size. See the button gotcha below.
+4. **Check the 48px target.** Tailwind doesn't enforce touch target size. See the button gotcha below.
 
 ## Two gotchas
 
@@ -495,7 +495,7 @@ Octet's line height adds to your padding, so `py-3` doesn't give you what the ma
 | ![Button, 54.7px tall, with a default border](images/button-before.png) | ![Button, exactly 48px tall, no border](images/button-after.png) |
 | 54.7px tall | 48px tall |
 
-48px clears the 44px target floor. 54.7px does too, but it's off the 8px grid.
+48px is Octet's target: it clears the usual 44px minimum and lands on the grid. 54.7px clears the minimum too, but it's off the 8px grid.
 
 ## On a phone
 

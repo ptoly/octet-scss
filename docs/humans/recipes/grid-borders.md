@@ -2,7 +2,7 @@
 
 Octet sizes things in steps of `$grid-base` (8px), so a block's top and bottom land on the baseline. A border breaks that. A box with 16px of padding and a 1px border is 2px taller than the same box without one, and everything after it moves down 2px. Two bordered cards in a column put the third block 4px off the grid.
 
-This recipe shows how to find the boxes that drift, gives two fixes, and shows how to see the grid so you can check them. The rule itself, including which fix goes on which box, is in [the conventions](../../ai/conventions.md#3-spacing) under "Borders stay on the grid". This recipe explains why, and how.
+This recipe shows how to find the boxes that drift, gives two fixes, and how to check them with the overlay. The rule itself, including which fix goes on which box, is in [the conventions](../../ai/conventions.md#3-spacing) under "Borders stay on the grid". This recipe explains why, and how.
 
 Built and tested in Chrome on the pre-release code for Octet 0.6.0, the version that added `grid-border` and `baseline-overlay`.
 
@@ -119,71 +119,11 @@ There's no padding to adjust, and it works with any padding, including padding t
 
 Outlines also only draw a full rectangle. For one side, use `grid-border`.
 
-## Checking it: the baseline overlay
+## Checking it
 
-`baseline-overlay` draws a line every `$grid-base` across the whole page while `<html>` has the class `show-grid`. It's a development aid. Keep it out of your production CSS: it emits nothing until you include it, so include it only in a stylesheet that production never loads.
+Turn on the baseline overlay. [See the grid](grid-overlay.md) sets it up so `?grid` in the URL draws a line every 8px, in development only.
 
-### Step 1. A development-only stylesheet
-
-Create `styles/dev.scss`, separate from your main stylesheet:
-
-```scss
-// styles/dev.scss: development only. Never @use this from your main stylesheet.
-@use "octet-scss/abstracts" as *;
-
-@include baseline-overlay;
-```
-
-That draws a line every 8px. The options:
-
-```scss
-@include baseline-overlay;                          // a line every $grid-base (8px)
-@include baseline-overlay(24px);                    // every 24px, one line of body copy
-@include baseline-overlay($offset: 4px);            // lines moved down 4px
-@include baseline-overlay($style: bands);           // alternating 8px bands, easier to read
-@include baseline-overlay($color: rgb(0 160 255 / 0.5));  // blue, for a green design
-```
-
-The full signature is `baseline-overlay($step: $grid-base, $color: null, $offset: 0px, $class: "show-grid", $style: lines)`. Lines sit at multiples of `$step` from the top of the page, and `$offset` moves them all down. With `$style: bands`, the page gets alternating bands `$step` tall instead: a block that's on the grid starts and ends on a band edge, which is easier to see than a thin line. The color defaults to green, lighter for bands. Use it when your content starts below something that isn't on the grid. `$class` changes the class that turns it on.
-
-If your project configures Octet with `@use "octet-scss/abstracts" with (…)`, use your own config file here instead, so `$grid-base` matches.
-
-### Step 2. Load it in development only
-
-With Vite, add this to your entry script (`main.js` or `main.ts`):
-
-```js
-if (import.meta.env.DEV && new URLSearchParams(location.search).has('grid')) {
-  import('./styles/dev.scss');
-  const html = document.documentElement;
-  const on = () => html.classList.contains('show-grid') || html.classList.add('show-grid');
-  on();
-  new MutationObserver(on).observe(html, { attributeFilter: ['class'] });
-}
-```
-
-`import.meta.env.DEV` is `false` in a production build, so Vite drops the whole block, and `dev.scss` with it. In development, `?grid` in the URL loads the stylesheet and adds the class.
-
-The `MutationObserver` keeps the class on. Anything that rewrites `<html>`'s `className` would otherwise remove it: a menu toggle that sets `html.className = 'is-locked'`, or a framework that renders the `<html>` element's classes. The observer watches the `class` attribute and adds `show-grid` back when it disappears. When the class is already there, `on` does nothing, so it doesn't loop.
-
-Without Vite, compile `dev.scss` to its own CSS file and have your dev server or template add it to the page, along with a plain `<script>` tag holding the same class-adding code. Production HTML must not include either one.
-
-### Step 3. Check it isn't in the build
-
-Build for production, then search the output for the class:
-
-```bash
-npm run build
-grep -rl "show-grid" dist/
-```
-
-No output means the overlay isn't in your build. If a file is listed, something imports `dev.scss` outside the `import.meta.env.DEV` check, or your main stylesheet includes `baseline-overlay`. Use your build's output folder if it isn't `dist/`, and the class name if you changed `$class`. If your app prerenders pages or builds for SSR, grep that output folder too, not just `dist/`.
-
-### Step 4. Use it
-
-Open any page in development with `?grid` added to the URL: `http://localhost:5173/?grid`, or `/about?grid`. Lines appear every 8px (or every `$step`).
-
-With the overlay on, the top edge of a block that's on the grid sits on a line. After a plain 1px border, the next block's edge sits between lines; with either fix, it sits on one. The overlay is drawn above everything, but it doesn't catch clicks.
+With the overlay on, the top edge of a block that's on the grid sits on a line. After a plain 1px border, the next block's edge sits between lines; with either fix, it sits on one.
 
 ## Gotchas
 
@@ -203,4 +143,4 @@ Octet's reset sets `box-sizing: border-box`, so a box with a fixed `height` alre
 
 Tested in Chrome before the 0.6.0 release, on the commit that added these mixins (the package version still read 0.5.1 then; the mixins shipped in 0.6.0 unchanged): plain borders, `grid-border` and the inset outline measured as in the table above, the focus-ring collision on a focused `<button>`, and the overlay toggled by `?grid`. The mixins' compile-time warnings and errors were checked with Dart Sass 1.108.
 
-The development-only loader in step 2 was tested with Octet 0.6.1 and Vite 8.3.5: `?grid` showed the overlay in development. The step 3 check was run on a real app (a Vite 8.3.5 + React site with Dart Sass 1.106.1, on Octet 0.6.1) that follows steps 1 and 2 exactly: `grep -rl "show-grid"` over the client build and the SSR prerender output found nothing, and the build had no chunk for `dev.scss`.
+The overlay's development-only setup, and how it was tested, moved to [See the grid](grid-overlay.md).

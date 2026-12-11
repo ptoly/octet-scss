@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While
 the project is pre-1.0, a **minor** bump may carry breaking changes — pin to an
 exact version if that matters to you.
 
+## Unreleased
+
+### Docs
+
+- New recipe, `docs/humans/recipes/grid-overlay.md` ("See the grid"): the
+  `?grid` overlay setup, moved out of the borders recipe so it's findable on
+  its own, plus how to read it and a table of what usually knocks a page off.
+- New recipe, `docs/humans/recipes/grid-media.md`: keeping images and video on
+  the grid, with the collapsed-wrapper, subgrid and framework-wrapper gotchas.
+- Conventions: a `grid-media` wrapper whose parent shrinks to fit collapses to
+  0px; give the parent a width.
+- Tap targets are 48px everywhere: the Radix and Tailwind recipes said 44px,
+  `vertical-rhythm.md` sized a button at 40px, and the starter theme's example
+  control height was `gridx(5)`. Now 48px and `gridx(6)`.
+- The README and the starter theme's README say "Octet", not "Octet-SCSS".
+
 ## 0.7.0 — 2026-12-09
 
 Body text on the grid, docs split by who reads them, and the two-part

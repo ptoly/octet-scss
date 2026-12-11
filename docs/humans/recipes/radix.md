@@ -48,7 +48,7 @@ The CSS for the whole test page, including Octet's `base` and `components` layer
 3. **Put each rule in the file its property belongs to.** Margin, padding and gap in `_theme-spacing.scss`. Size, flex, grid and position in `_theme-layout.scss`. Color, type and borders in the component's own partial. The full rule is in [the conventions](../../ai/conventions.md#1-where-things-live).
 4. **Animate with Radix's CSS variables.** For example `--radix-accordion-content-height`. Wrap the animation in `prefers-reduced-motion`. Animating height this way is the one exception to the "no height rules" convention. Say so in the partial.
 5. **Don't rely on DOM nesting.** Portaled parts (Dialog, Select, Popover) render outside your app root. Style them from global tokens and their own BEM classes, never from a parent selector.
-6. **Keep the accessibility floors.** 16px type, 44px targets, 3:1 control borders, visible focus. Radix gives you behavior, not contrast or target size.
+6. **Keep the accessibility floors.** 16px type, 48px targets (44px is the usual minimum; 48 clears it and lands on the grid), 3:1 control borders, visible focus. Radix gives you behavior, not contrast or target size.
 
 ## What you end up with
 
@@ -146,7 +146,7 @@ h1, h2, p {
 }
 
 // The trigger's inside space. Block padding plus the line height clears the
-// 44px target floor.
+// 48px target.
 .faq__trigger {
   @include fluid-gutter(padding-inline, 16px, 24px);
   padding-block: gridx(2);
@@ -486,7 +486,7 @@ The theme spacing gives every `<p>` a bottom margin. Inside an accordion panel t
 
 ### The trigger's height changes with the screen
 
-Radix renders each trigger inside an `<h3>`. Octet's fluid heading rules give that heading a line height that steps with the screen, and the trigger inherits it. With `padding-block: 16px`, the trigger measured 56px on a phone (24px line) and 64px on desktop (32px line). Both clear the 44px floor. If you need one exact height, set `block-size` in the layout file instead of relying on padding.
+Radix renders each trigger inside an `<h3>`. Octet's fluid heading rules give that heading a line height that steps with the screen, and the trigger inherits it. With `padding-block: 16px`, the trigger measured 56px on a phone (24px line) and 64px on desktop (32px line). Both clear the 48px target and land on the grid. If you need one exact height, set `block-size` in the layout file instead of relying on padding.
 
 ## On a phone
 

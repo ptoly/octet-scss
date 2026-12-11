@@ -1,6 +1,6 @@
-# Octet-SCSS starter-theme
+# Octet starter theme
 
-A generic, ready-to-brand theme built on the Octet-SCSS core (app shell, nav, footer, typography, block spacing, icon helpers). Document essentials and utility classes aren't in here; they ship in the framework's `base/` and `utilities/` layers. It's meant to be **copied out of the framework** and customized, so you can update the framework without your changes ever conflicting.
+A generic, ready-to-brand theme built on the Octet core (app shell, nav, footer, typography, block spacing, icon helpers). Document essentials and utility classes aren't in here; they ship in the framework's `base/` and `utilities/` layers. It's meant to be **copied out of the framework** and customized, so you can update the framework without your changes ever conflicting.
 
 ## Quick start
 

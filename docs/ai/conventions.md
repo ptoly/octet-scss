@@ -107,7 +107,10 @@ Your entry file is a list of `@use` lines, in this order:
   `style="--media-ratio: <height> / <width>"` on the wrapper in the markup,
   using the image's real pixel size. A wrapper with `grid-media` can't also
   be a subgrid: give a figure that needs subgrid and holds no media
-  `container-type: normal`.
+  `container-type: normal`. It also can't take its width from its content:
+  if its parent shrinks to fit (a centered flex column, say), give the parent
+  a width (`align-self: stretch` or `width: 100%`), or the figure collapses
+  to 0px.
 - **Don't** create a second spacing file, or a new layer of spacing mixins or
   variables. Extend `_theme-spacing.scss`.
 
