@@ -1,6 +1,6 @@
 {
   "name": "octet-scss",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "SCSS framework for 8-point vertical rhythm: responsive type and layout mixins, single-file layout spacing, a modern reset, and a CSS custom-property color system.",
   "keywords": [
     "scss",
